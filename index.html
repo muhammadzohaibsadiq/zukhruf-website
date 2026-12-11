@@ -80,7 +80,7 @@ select{height:44px;border-radius:12px;border:1px solid var(--line);background:va
 .phview{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:14px}.phview>div{display:grid;gap:10px;justify-items:center;max-width:min(96vw,1100px)}.phview img{max-width:100%;max-height:78vh;border-radius:14px}.phview p{color:#ddd;font-size:14px;margin:0;text-align:center}
 body.phmode .studio{position:static}
 .phtools .more{display:none}
-@media(max-width:900px){body.phmode .studio{position:sticky}.phstage{min-height:0}.phstage canvas{max-height:30vh}.phup{padding:14px;gap:4px;font-size:12px}.phup>svg{width:30px;height:30px}.phup b{font-size:15px}.phbar{padding:8px;gap:8px}.phtools{grid-template-columns:repeat(5,minmax(0,1fr))}.phtools button{min-height:34px;font-size:12px}.phtools .more{display:block}.phbar:not(.more) .phsl,.phbar:not(.more) .phact{display:none}.phhint{display:none}.phw{min-height:30px}}
+@media(max-width:900px){body.phmode .studio{position:sticky}.phstage{min-height:0}.phstage canvas{max-height:30vh}.phup{padding:14px;gap:4px;font-size:12px}.phup>svg{width:30px;height:30px}.phup b{font-size:15px}.phbar{padding:8px;gap:8px}.phtools{grid-template-columns:repeat(4,minmax(0,1fr))}.phtools button{min-height:34px;font-size:12px}.phtools .more{display:block}.phbar:not(.more) .phsl,.phbar:not(.more) .phact{display:none}.phhint{display:none}.phw{min-height:30px}}
 @media(max-width:600px){.fsb span{display:none}.fsb{padding:0 10px}}
 .picker button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px 0 6px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:14px}
 .picker button.on{background:#ee7a3c;color:#1a0d05;font-weight:600}.picker .wsw{width:22px;height:22px;border-radius:6px;overflow:hidden;background:#555;display:block;flex:none}.picker .wsw svg{display:block;width:100%;height:100%}
@@ -231,11 +231,11 @@ html[dir=rtl] .dimtag,html[dir=rtl] .step input,html[dir=rtl] .pr,html[dir=rtl] 
   </div>
   <div class="layout">
     <section class="studio" aria-label="Your wall">
-      <div class="modes" id="modes" role="tablist"><button class="on" data-m="3d"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D room</button><button data-m="photo"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Your wall photo</button></div>
+      <div class="modes" id="modes" role="tablist"><button class="on" data-m="3d"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D room</button><button data-m="photo"><svg viewBox="0 0 24 24"><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3M12 15V4M7 9l5-5 5 5"/></svg>Your wall photo</button></div>
       <div class="photo" id="photo" hidden>
         <div class="phstage" id="phStage"><div class="phup" id="phEmpty"><input type="file" id="phFile" accept="image/*" hidden><input type="file" id="phCam" accept="image/*" capture="environment" hidden><svg viewBox="0 0 24 24"><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3M12 15V4M7 9l5-5 5 5"/></svg><b>Upload a photo of your room</b>Take it from the front in good light. Your furniture stays exactly where it is, the design goes on the wall behind it.<div class="phbtns"><label class="pill" for="phCam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Open camera</label><label class="pill ghost" for="phFile"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Upload photo</label></div></div><canvas id="phCv" hidden></canvas><button class="phnew" id="phUp" type="button" aria-label="Upload another photo"><svg viewBox="0 0 24 24"><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3M12 15V4M7 9l5-5 5 5"/></svg></button><span class="dropto" id="phDrop"></span></div>
         <div class="phbar" id="phBar" hidden>
-          <div class="phtools" role="group" aria-label="Tools"><button class="on" data-tool="wall">Tap wall</button><button data-tool="add">Brush +</button><button data-tool="erase">Eraser</button><button id="phUndo">Undo</button><button class="more" id="phMore">More</button></div>
+          <div class="phtools" role="group" aria-label="Tools"><button class="on" data-tool="wall">Tap wall</button><button data-tool="poly">Corners</button><button data-tool="add">Brush +</button><button data-tool="erase">Eraser</button><button id="phUndo">Undo</button><button id="phPolyOk" hidden>Fill ✓</button><button class="more" id="phMore">More</button></div>
           <div class="phwalls" id="phWalls"></div>
           <div class="phsl"><label>Wall detect<input type="range" id="phTol" min="8" max="70" value="30"></label><label>Pattern size<input type="range" id="phScale" min="30" max="260" value="100"></label><label>Brush size<input type="range" id="phBrush" min="4" max="90" value="24"></label></div>
           <p class="phhint">Tap each wall you want to change. If the design spills onto furniture, use the Eraser on it; if a corner is missed, use Brush +.</p>
@@ -634,11 +634,11 @@ function makeBlur(){const d=src.data,r=Math.max(2,Math.round(Math.max(W,H)/300))
 function fill(x,y,ri){if(!bd)makeBlur();const d=bd,lum=bl,T=+$('#phTol').value;let sr=0,sg=0,sb=0,n=0;
  for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const xx=x+i,yy=y+j;if(xx<0||yy<0||xx>=W||yy>=H)continue;const q=(yy*W+xx)*3;sr+=d[q];sg+=d[q+1];sb+=d[q+2];n++}
  sr/=n;sg/=n;sb/=n;const sl=Math.max(1,.299*sr+.587*sg+.114*sb);
- const ok=p=>{const q=p*3,l=lum[p],k=Math.min(2.6,Math.max(.4,sl/Math.max(1,l)));const dr=d[q]*k-sr,dg=d[q+1]*k-sg,db=d[q+2]*k-sb;
-  return Math.sqrt(dr*dr+dg*dg+db*db)<T*1.25&&Math.abs(l-sl)<T*3.4};
- const M=new Uint8Array(W*H),st=new Int32Array(W*H);let sp=0,cnt=0;const s0=y*W+x;M[s0]=1;st[sp++]=s0;const E=T*.6;
+ const ok=p=>{const q=p*3,l=lum[p],ratio=l/sl;if(ratio<.62||ratio>1.45)return false;const k=sl/Math.max(1,l);const dr=d[q]*k-sr,dg=d[q+1]*k-sg,db=d[q+2]*k-sb;
+  return Math.sqrt(dr*dr+dg*dg+db*db)<T*1.1};
+ const M=new Uint8Array(W*H),st=new Int32Array(W*H);let sp=0,cnt=0;const s0=y*W+x;M[s0]=1;st[sp++]=s0;const E=T*.22;
  while(sp){const p=st[--sp];if(lab[p]>=0&&lab[p]!=ri)continue;cnt++;const px=p%W,l=lum[p];
-  const go=q=>{if(!M[q]&&Math.abs(lum[q]-l)<E&&ok(q)){M[q]=1;st[sp++]=q}};
+  const go=q=>{if(!M[q]&&Math.abs(lum[q]-l)<E&&ok(q)){const q2=q+(q-p);if(q2>=0&&q2<W*H&&Math.abs(lum[q2]-l)>E*1.6)return;M[q]=1;st[sp++]=q}};
   if(px>0)go(p-1);if(px<W-1)go(p+1);if(p>=W)go(p-W);if(p<W*H-W)go(p+W)}
  // close small holes (switches, texture spots) without crossing into furniture much
  close(M,3);
@@ -657,7 +657,13 @@ function tapWall(x,y,i){const hit=lab[y*W+x];if(hit>=0){act=hit;if(i!=null)regs[
  act=ri;ui();render();toast('Wall '+(ri+1)+' selected. Pick any design on the right.')}
 function brush(x,y){const R0=Math.round(+$('#phBrush').value*Math.max(W,H)/1000),r2=R0*R0,v=tool=='add'?act:-1;if(tool=='add'&&act<0)return;
  for(let j=-R0;j<=R0;j++){const yy=y+j;if(yy<0||yy>=H)continue;for(let i=-R0;i<=R0;i++){const xx=x+i;if(xx<0||xx>=W||i*i+j*j>r2)continue;const p=yy*W+xx;if(v<0||lab[p]<0||lab[p]==act)lab[p]=v}}}
+let poly=[];
+function drawPoly(){if(tool!='poly'||!poly.length)return;const r=Math.max(4,Math.round(Math.max(W,H)/90));ctx.save();ctx.lineWidth=Math.max(2,r/2.5);ctx.strokeStyle='#ee7a3c';ctx.fillStyle='rgba(238,122,60,.22)';ctx.beginPath();poly.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));if(poly.length>2){ctx.closePath();ctx.fill()}ctx.stroke();ctx.fillStyle='#ee7a3c';poly.forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()});ctx.restore();$('#phPolyOk').hidden=poly.length<3}
+$('#phPolyOk').addEventListener('click',()=>{if(poly.length<3)return;const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.beginPath();poly.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();const a=g.getImageData(0,0,W,H).data;
+ snap();const ri=N();regs.push({d:cur});let n=0;for(let p=0;p<W*H;p++)if(a[p*4+3]>127&&lab[p]<0){lab[p]=ri;n++}if(!n){regs.pop();hist.pop();toast('Tap at least 3 corners of the wall');return}
+ act=ri;poly=[];$('#phPolyOk').hidden=true;ui();render();toast('Wall '+(ri+1)+' ready. Use Eraser on furniture in front of it.')});
 cv.addEventListener('pointerdown',e=>{if(!src||e.button>0)return;const[x,y]=xy(e);
+ if(tool=='poly'){poly.push([x,y]);render();return}
  if(tool=='wall'){tapWall(x,y);return}
  if(tool=='add'&&act<0){toast('First tap a wall with Tap wall');return}
  snap();paint={id:e.pointerId,last:[x,y]};cv.setPointerCapture(e.pointerId);brush(x,y);later()});
@@ -667,7 +673,7 @@ const endPaint=()=>{if(paint){paint=null;regs.forEach(r=>r.mean=null);later()}};
 cv.addEventListener('pointerup',endPaint);cv.addEventListener('pointercancel',endPaint);
 document.querySelector('.phtools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;tool=b.dataset.tool;
  document.querySelectorAll('.phtools [data-tool]').forEach(x=>x.classList.toggle('on',x==b));stg.classList.toggle('brush',tool!='wall');
- if(tool!='wall'&&act<0&&N())act=0,ui();if(tool=='erase')toast('Rub over furniture to bring it back');if(tool=='add')toast('Paint over the parts of wall that were missed')});
+ if(tool!='wall'&&act<0&&N())act=0,ui();poly=[];$('#phPolyOk').hidden=true;render();if(tool=='poly')toast('Tap each corner of the wall, then press Fill');if(tool=='erase')toast('Rub over furniture to bring it back');if(tool=='add')toast('Paint over the parts of wall that were missed')});
 $('#phTol').addEventListener('change',()=>{if(act<0||!regs[act].seed)return;snap();for(let p=0;p<W*H;p++)if(lab[p]==act)lab[p]=-1;const[x,y]=regs[act].seed;fill(x,y,act);regs[act].mean=null;render()});
 $('#phScale').addEventListener('input',()=>{regs.forEach(r=>r.cache=null);later()});
 const bf=$('#phBefore'),on=v=>e=>{if(e)e.preventDefault();showOrig=v;render()};
@@ -685,7 +691,7 @@ function tex(r,x){const tc=texCanvas(x);if(!tc)return null;const key=r.d+'|'+$('
  const t=document.createElement('canvas');t.width=W;t.height=H;const g=t.getContext('2d'),k=Math.max(W,H)*.3/tc.c.width*(+$('#phScale').value/100);
  g.setTransform(k,0,0,k,0,0);g.fillStyle=g.createPattern(tc.c,'repeat');g.fillRect(0,0,W/k+2,H/k+2);r.cache={key,d:g.getImageData(0,0,W,H).data};return r.cache.d}
 function later(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;render()})}
-function render(){if(!src)return;if(showOrig||!N()){ctx.putImageData(src,0,0);return}
+function render(){if(!src)return;if(showOrig||!N()){ctx.putImageData(src,0,0);if(!showOrig)drawPoly();return}
  const out=new ImageData(new Uint8ClampedArray(src.data),W,H),o=out.data,T=[],means=[];let wait=false;
  regs.forEach((r,k)=>{T[k]=tex(r,ITEMS[r.d]);if(!T[k])wait=true;
   if(r.mean==null){let s=0,n=0;for(let p=0;p<W*H;p+=3)if(lab[p]==k){s+=lum[p];n++}r.mean=n?s/n:128}means[k]=r.mean});
@@ -694,7 +700,7 @@ function render(){if(!src)return;if(showOrig||!N()){ctx.putImageData(src,0,0);re
   let a=1;if(x>0&&x<W-1&&y>0&&y<H-1){const c=(lab[p-1]==k)+(lab[p+1]==k)+(lab[p-W]==k)+(lab[p+W]==k)+(lab[p-W-1]==k)+(lab[p-W+1]==k)+(lab[p+W-1]==k)+(lab[p+W+1]==k);a=(c+1)/9}
   const sh=Math.min(1.35,Math.max(.3,lum[p]/means[k])),t=T[k],q=p*4;
   for(let c=0;c<3;c++)o[q+c]=o[q+c]*(1-a)+Math.min(255,t[q+c]*sh)*a}
- ctx.putImageData(out,0,0);if(wait)setTimeout(render,150)}
+ ctx.putImageData(out,0,0);drawPoly();if(wait)setTimeout(render,150)}
 
 PH.apply=i=>{cur=i;if(!src){toast('Upload a photo of your room first');return}if(act<0){toast('Now tap a wall in your photo');return}regs[act].d=i;ui();render();toast(ITEMS[i].n+' on wall '+(act+1))};
 PH.drop=(i,e)=>{cur=i;if(!src){toast('Upload a photo of your room first');return}const[x,y]=xy(e);const h=lab[y*W+x];if(h>=0){act=h;regs[h].d=i;ui();render();return}if(act>=0){regs[act].d=i;ui();render();toast(ITEMS[i].n+' on wall '+(act+1));return}tapWall(x,y,i)};
@@ -767,7 +773,7 @@ init3D();{const l=$('#ld');if(l)l.remove()}drawFilters();drawCounts();drawGrid()
  'No saved items yet. Tap a heart to save one.':'ابھی کچھ پسند نہیں کیا۔ دل پر ٹیپ کریں۔','Loading 3D room…':'تھری ڈی کمرہ کھل رہا ہے…',
  'How to order':'آرڈر کیسے کریں','Try designs on the 3D room or on a photo of your own wall.':'ڈیزائن تھری ڈی کمرے میں یا اپنی دیوار کی تصویر پر لگا کر دیکھیں۔','Add the walls you like to the cart and send the order on WhatsApp.':'پسند کی دیواریں کارٹ میں ڈالیں اور آرڈر واٹس ایپ پر بھیجیں۔',
  'We confirm the final price for your city, with fitting and delivery, before you pay.':'ادائیگی سے پہلے ہم آپ کے شہر کے لیے فٹنگ اور ڈیلیوری سمیت آخری قیمت بتائیں گے۔','Prices shown are for the material only.':'دکھائی گئی قیمتیں صرف میٹیریل کی ہیں۔',
- 'Book a measurement visit':'ناپ کے لیے وزٹ بک کریں','Call us':'کال کریں','WhatsApp us':'واٹس ایپ کریں','Nothing to undo':'واپس کرنے کو کچھ نہیں','Upload a photo of your room first':'پہلے اپنے کمرے کی تصویر لگائیں','Now tap a wall in your photo':'اب تصویر میں دیوار پر ٹیپ کریں','Now tap on a wall in your photo':'اب تصویر میں دیوار پر ٹیپ کریں','Please choose a photo':'تصویر چنیں'};
+ 'Book a measurement visit':'ناپ کے لیے وزٹ بک کریں','Call us':'کال کریں','WhatsApp us':'واٹس ایپ کریں','Nothing to undo':'واپس کرنے کو کچھ نہیں','Upload a photo of your room first':'پہلے اپنے کمرے کی تصویر لگائیں','Now tap a wall in your photo':'اب تصویر میں دیوار پر ٹیپ کریں','Now tap on a wall in your photo':'اب تصویر میں دیوار پر ٹیپ کریں','Please choose a photo':'تصویر چنیں','Corners':'کونے','Fill ✓':'بھریں ✓','Tap each corner of the wall, then press Fill':'دیوار کے ہر کونے پر ٹیپ کریں، پھر بھریں دبائیں','Tap at least 3 corners of the wall':'دیوار کے کم از کم 3 کونوں پر ٹیپ کریں','Rub over furniture to bring it back':'فرنیچر پر انگلی پھیریں تو وہ واپس آ جائے گا','Paint over the parts of wall that were missed':'دیوار کے رہ جانے والے حصوں پر انگلی پھیریں'};
  const RX=[[/^(\d+) products$/,'$1 پروڈکٹس'],[/^Covers about ([\d.]+) sq ft per (.+)$/,'ایک $2 تقریباً $1 مربع فٹ'],[/^Best for: (.+) walls$/,m=>'بہترین: '+m.slice(10,-6).split(', ').map(w=>W[w[0].toUpperCase()+w.slice(1)]||w).join('، ')],
   [/^(Bedroom|Living room|TV wall|Lounge|Office) (\d+×\d+)$/,(m,a,b)=>({Bedroom:'بیڈروم','Living room':'لِونگ روم','TV wall':'ٹی وی وال',Lounge:'لاؤنج',Office:'دفتر'}[a]+' '+b)],
   [/^(Back|Left|Right|Front) wall · (.+?) sq ft · (\d+) (.+?) incl\. 8% extra$/,(m,a,b,c,d)=>W[a]+' دیوار · '+b+' مربع فٹ · '+c+' '+d+' (8٪ اضافی سمیت)'],[/^All (\d+) walls:$/,'تمام $1 دیواریں:'],[/^(\d+) × (.+) added$/,'$2 کارٹ میں آ گیا'],[/^(.+) on the (\w+) wall$/,'$1 دیوار پر لگ گیا']];
