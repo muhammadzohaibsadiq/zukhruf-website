@@ -179,13 +179,6 @@ footer{border-top:1px solid var(--line);padding:28px max(3vw,14px);color:var(--m
 /* whatsapp */
 .wa{position:fixed;right:16px;bottom:16px;z-index:90;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}.wa svg{width:30px;height:30px;fill:#fff}
 @media(max-width:900px){.wa{bottom:14px;right:12px;width:50px;height:50px}}
-/* owner: add products */
-.addp{display:none}body.admin .addp{display:inline-flex}
-.adm{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}.adm.open{display:flex}
-.adm form{background:var(--card);color:var(--ink);width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px;display:grid;gap:10px}
-.adm label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.adm input,.adm select{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px}
-.adm .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.adm .prev{height:120px;border-radius:12px;background:var(--card2) center/cover;border:1px dashed var(--line)}
-.adm .own{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}.adm .own div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}.adm .own button{border:0;background:none;color:#e5484d;font-size:13px}
 </style>
 </head>
 <body>
@@ -243,7 +236,7 @@ footer{border-top:1px solid var(--line);padding:28px max(3vw,14px);color:var(--m
       </div>
     </section>
     <section class="designs" aria-label="All designs">
-      <div class="dhead"><div><b>All designs</b><span>Hold a design's <b>picture</b> with your finger or mouse and drag it onto the wall.</span></div><div style="display:flex;gap:8px"><button class="pill addp" id="addP">+ Add product</button><button class="pill ghost" id="fBtn">Filters</button></div></div>
+      <div class="dhead"><div><b>All designs</b><span>Hold a design's <b>picture</b> with your finger or mouse and drag it onto the wall.</span></div><div style="display:flex;gap:8px"><button class="pill ghost" id="fBtn">Filters</button></div></div>
       <section class="box" id="filters" aria-label="Filters">
         <h3>Filters <button class="link" id="reset"><svg width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:2"><use href="#i-reset"/></svg>Reset Filters</button></h3>
         <div class="group"><p>Category</p><div id="cats"></div></div>
@@ -257,14 +250,7 @@ footer{border-top:1px solid var(--line);padding:28px max(3vw,14px);color:var(--m
 </main>
 <footer>Zukhruf · wallpaper, wall panels and interior finishes · WhatsApp: <a href="https://wa.me/923295537376" style="color:inherit">+92 329 5537376</a></footer>
 <a class="wa" id="waBtn" href="https://wa.me/923295537376" target="_blank" rel="noopener" aria-label="WhatsApp par order karein"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></a>
-<div class="adm" id="adm"><form id="admF"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">Naya product</b><button type="button" class="ib" id="admX" aria-label="Close">✕</button></div>
-<label>Product ka naam<input id="aN" required placeholder="Maslan: Golden Wood Panel"></label>
-<div class="two"><label>Category<select id="aC"></select></label><label>Colour<select id="aCol"></select></label></div>
-<div class="two"><label>Qeemat (Rs)<input id="aP" type="number" inputmode="numeric" min="1" required></label><label>Kis hisaab se<select id="aU"><option value="piece">Per piece</option><option value="sheet">Per sheet</option><option value="roll">Per roll</option><option value="sq ft">Per sq ft</option></select></label></div>
-<label>Ek piece/roll kitna sq ft cover karta hai<input id="aCov" type="number" inputmode="decimal" min="0.1" step="0.1" value="29"></label>
-<label>Design ki photo (qareeb se, seedhi)<input id="aImg" type="file" accept="image/*" required></label><div class="prev" id="aPrev"></div>
-<button class="pill" type="submit" style="justify-content:center">Save product</button>
-<div class="own" id="aOwn"></div></form></div>
+
 
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="drawer" id="drawer" aria-label="Cart"><header><b style="font-size:20px" id="dTitle">Your cart</b><button class="ib" id="dClose" aria-label="Close">✕</button></header><div class="items" id="items"></div>
@@ -323,8 +309,7 @@ const RAW=[
 ['Emerald Damask Roll','Wallpaper','damask','#1f4a3a','#e3c37a',5200,6000,'roll',4.8,'Green','Bedroom Living',2,57]];
 const ITEMS=RAW.map(([n,c,t,a,b,p,o,u,r,col,rooms,age,cov],i)=>({i,n,c,t,a,b,p,o,u,r,col,rooms:rooms.split(' '),age,cov}));
 const CATS=['Wallpaper','WPC Panel','PVC Marble','3D Panel','Moulding'];
-let OWN=[];try{OWN=JSON.parse(localStorage.getItem('zk-own'))||[]}catch(e){}
-OWN.forEach(o=>ITEMS.push({i:ITEMS.length,n:o.n,c:o.c,t:'img',a:o.img,b:'#000',p:o.p,o:0,u:o.u,r:5,col:o.col,rooms:['Living','Bedroom','Office','Kitchen'],age:0,cov:o.cov,own:1}));
+
 const COLS={White:'#efece6',Black:'#1c1a1a',Wood:'#8a5a32',Beige:'#d8c3a0',Red:'#8d1a26',Green:'#2f6a4a',Blue:'#1f3a5a'};
 const ROOMS=['Living','Bedroom','Office','Kitchen'];
 
@@ -728,19 +713,6 @@ init3D();drawFilters();drawCounts();drawGrid();drawFit();
  const chk=()=>{if(document.body.classList.contains('fsopen'))return;const t=$('.designs').getBoundingClientRect().top;const v=mq.matches&&t<innerHeight*.5&&scrollY>40;if(v!=on){on=v;document.body.classList.toggle('mini',on)}};
  addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);
  $('#miniB').onclick=e=>{e.stopPropagation();scrollTo({top:0,behavior:'smooth'})}})();
-// ---------- owner: add products (open the site once with #admin) ----------
-(()=>{if(location.hash=='#admin')localStorage.setItem('zk-admin','1');if(location.hash=='#customer')localStorage.removeItem('zk-admin');
- if(localStorage.getItem('zk-admin')!='1')return;document.body.classList.add('admin');
- $('#aC').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');$('#aCol').innerHTML=Object.keys(COLS).map(c=>`<option>${c}</option>`).join('');
- const COV={piece:29,sheet:32,roll:57,'sq ft':1};$('#aU').onchange=e=>$('#aCov').value=COV[e.target.value];
- let img='';const own=()=>{$('#aOwn').innerHTML=OWN.length?'<b style="font-size:14px">Aap ke products</b>'+OWN.map((o,k)=>`<div><span>${o.n} · ${rs(o.p)}</span><button type="button" data-del="${k}">Delete</button></div>`).join(''):''};
- $('#addP').onclick=()=>{own();$('#adm').classList.add('open')};$('#admX').onclick=()=>$('#adm').classList.remove('open');
- $('#aImg').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const m=480,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.8);$('#aPrev').style.backgroundImage=`url(${img})`;URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
- $('#aOwn').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;OWN.splice(+b.dataset.del,1);localStorage.setItem('zk-own',JSON.stringify(OWN));location.reload()};
- $('#admF').onsubmit=e=>{e.preventDefault();if(!img){toast('Photo chunein');return}
-  OWN.push({n:$('#aN').value.trim(),c:$('#aC').value,col:$('#aCol').value,p:+$('#aP').value,u:$('#aU').value,cov:+$('#aCov').value||1,img});
-  try{localStorage.setItem('zk-own',JSON.stringify(OWN))}catch(err){OWN.pop();toast('Jagah khatam: purana product delete karein');return}
-  location.reload()}})();
 
 }
 </script>
