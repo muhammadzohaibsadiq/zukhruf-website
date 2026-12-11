@@ -175,7 +175,7 @@ footer{border-top:1px solid var(--line);padding:28px max(3vw,14px);color:var(--m
 
 /* mobile: room shrinks while browsing designs */
 .minib{display:none}
-@media(max-width:900px){body.mini .studio .sizebar,body.mini .studio .picker,body.mini .studio .modes,body.mini .phbar{display:none!important}body.mini .stage{height:15vh!important;min-height:96px!important}body.mini .phstage canvas{max-height:15vh}body.mini .fsb,body.mini .clear,body.mini .dimtag{display:none!important}.minib{position:absolute;right:8px;bottom:8px;z-index:3;border:0;border-radius:10px;background:rgba(15,15,17,.8);color:#fff;font-size:12px;padding:6px 10px}body.mini .minib{display:block}.studio{transition:none}}
+@media(max-width:900px){body.mini .studio .sizebar,body.mini .studio .picker,body.mini .studio .modes,body.mini .phbar{display:none!important}body{overflow-anchor:none}.stage{height:24svh}body.mini .stage{height:110px!important;min-height:110px!important}body.mini .phstage canvas{max-height:110px}body.mini .fsb,body.mini .clear,body.mini .dimtag{display:none!important}.minib{position:absolute;right:8px;bottom:8px;z-index:3;border:0;border-radius:10px;background:rgba(15,15,17,.8);color:#fff;font-size:12px;padding:6px 10px}body.mini .minib{display:block}.studio{transition:none}}
 /* whatsapp */
 .wa{position:fixed;right:16px;bottom:16px;z-index:90;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}.wa svg{width:30px;height:30px;fill:#fff}
 @media(max-width:900px){.wa{bottom:14px;right:12px;width:50px;height:50px}}
@@ -433,7 +433,7 @@ function init3D(){if(!window.THREE)return false;try{
   floorC:floorCanvas(),rugC:rugCanvas(),plC:plasterCanvas('#e9e4dc'),ceilC:plasterCanvas('#f7f5f1')};
  scene.add(R.group);
  R.tvC=document.createElement('canvas');R.tvC.width=1024;R.tvC.height=576;R.tvTex=new THREE.CanvasTexture(R.tvC);R.tvTex.encoding=THREE.sRGBEncoding;R.tvTex.userData.keep=true;R.tvT=0;drawTV(0);requestAnimationFrame(tvLoop);
- new ResizeObserver(()=>{const r=st.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();R.bo=null;R.renderer.shadowMap.needsUpdate=true;anim()}).observe(st);
+ new ResizeObserver(()=>{const r=st.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();R.bo=null;R.renderer.shadowMap.needsUpdate=true;try{renderer.render(R.scene,camera)}catch(e){}anim()}).observe(st);
  let p=null;
  cv.addEventListener('pointerdown',e=>{p={x:e.clientX,y:e.clientY,a:R.target,pitch:R.pitch,m:false};cv.setPointerCapture(e.pointerId)});
  cv.addEventListener('pointermove',e=>{if(!p)return;if(Math.hypot(e.clientX-p.x,e.clientY-p.y)>5)p.m=true;if(!R.lowres&&R.dpr>1){R.lowres=true;R.renderer.setPixelRatio(1)}R.target=p.a+(e.clientX-p.x)*.0065;R.pitch=Math.max(-.3,Math.min(.35,p.pitch-(e.clientY-p.y)*.003));R.fast=true;anim()});
@@ -710,8 +710,11 @@ applyMode();
 init3D();drawFilters();drawCounts();drawGrid();drawFit();
 // ---------- mobile: shrink the room while browsing designs ----------
 (()=>{const mq=matchMedia('(max-width:900px)');let on=false;
- const chk=()=>{if(document.body.classList.contains('fsopen'))return;const t=$('.designs').getBoundingClientRect().top;const v=mq.matches&&t<innerHeight*.5&&scrollY>40;if(v!=on){on=v;document.body.classList.toggle('mini',on)}};
- addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);
+ let edge=0;const chk=()=>{if(document.body.classList.contains('fsopen'))return;
+  if(!mq.matches){if(on){on=false;document.body.classList.remove('mini')}return}
+  if(!on){edge=Math.max(60,$('.designs').getBoundingClientRect().top+scrollY-innerHeight*.55);if(scrollY>edge){on=true;document.body.classList.add('mini')}}
+  else if(scrollY<Math.max(20,edge-220)){on=false;document.body.classList.remove('mini')}};
+ addEventListener('scroll',chk,{passive:true});
  $('#miniB').onclick=e=>{e.stopPropagation();scrollTo({top:0,behavior:'smooth'})}})();
 
 }
