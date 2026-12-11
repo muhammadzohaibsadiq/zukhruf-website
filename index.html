@@ -199,7 +199,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-
 <header><div class="bar">
   <div style="display:flex;align-items:center;gap:6px"><button class="ib menu" id="menuBtn" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
   <nav class="nav" id="nav"><button data-v="home">Home</button><button data-v="shop">Shop</button><button data-v="new" class="on">New Arrivals</button><button data-v="sale">Sale</button></nav></div>
-  <a class="logo" href="#" onclick="document.querySelector('#nav [data-v=home]').click();document.querySelector('#reset').click();scrollTo({top:0,behavior:'smooth'});return false" style="color:inherit;text-decoration:none">ZUKHRUF</a>
+  <a class="logo" href="#" onclick="document.querySelector('#nav [data-v=new]').click();document.querySelector('#reset').click();scrollTo({top:0,behavior:'smooth'});return false" style="color:inherit;text-decoration:none">ZUKHRUF</a>
   <div class="tools">
     <select class="lang" aria-label="Language"><option>🇵🇰 EN</option><option>🇵🇰 UR</option></select>
     <button class="ib" id="modeBtn" aria-label="Light or dark"><svg><use href="#i-sun"/></svg></button>
@@ -711,6 +711,16 @@ $('#modeBtn').onclick=()=>{const light=getComputedStyle(document.documentElement
 applyMode();
 
 init3D();drawFilters();drawCounts();drawGrid();drawFit();
+
+// ---------- phone Back button closes the open panel instead of leaving the site ----------
+(()=>{const L=[['#modal','open',()=>$('#modal').classList.remove('open')],['#drawer','open',()=>$('#drawer').classList.remove('open')],['#room3d','fs',()=>setFS(false)],['#filters','open',()=>$('#filters').classList.remove('open')],['#nav','open',()=>$('#nav').classList.remove('open')]];
+ let depth=0,ignore=0,t=0;
+ const count=()=>L.filter(([q,c])=>$(q).classList.contains(c)).length+(S.view!='new'?1:0);
+ const sync=()=>{clearTimeout(t);t=setTimeout(()=>{const n=count();while(depth<n){depth++;history.pushState({zk:depth},'')}if(depth>n){ignore++;history.go(n-depth);depth=n}},30)};
+ const mo=new MutationObserver(sync);L.forEach(([q])=>mo.observe($(q),{attributes:true,attributeFilter:['class'],subtree:q=='#nav'}));
+ addEventListener('popstate',()=>{if(ignore){ignore--;return}if(depth<=0)return;depth--;
+  const top=L.find(([q,c])=>$(q).classList.contains(c));if(top){top[2]();return}
+  if(S.view!='new'){const b=$('#nav [data-v=new]');if(b)b.click()}});})();
 // ---------- mobile: shrink the room while browsing designs ----------
 (()=>{const mq=matchMedia('(max-width:900px)');let on=false;
  let edge=0;const chk=()=>{if(document.body.classList.contains('fsopen'))return;
