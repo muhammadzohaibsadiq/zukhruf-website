@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zukhruf: wallpaper and wall panels</title>
+<meta name="claude:search" content="A dark online wall designer and store for wallpaper, WPC fluted panels, PVC marble sheets, 3D panels and mouldings. Shoppers filter by category, colour, room and price, sort the grid, drag any design onto a large wall on the left, change the wall size in the tab under it and see the price for that wall, save favourites and add items to a cart. Looks like a modern dark e-commerce catalogue with orange accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sleek, quiet store at night; the products glow, the frame stays out of the way.
+   IDEA: a showroom catalogue: filters rail, a fitting room that puts the product on a wall, a grid of lit sample boards.
+   PICTURE: drawn sample boards of each finish floating on dark cards, and a drawn room wall in the fitting room.
+   COLOUR and TYPE: near-black #0f0f11 ground, graphite cards, one orange accent #ee7a3c; Jost, spaced capitals only for the logo.
+   LAYOUT: header (links, centred logo, tools), title row, sidebar + grid; sidebar moves above the grid under 900px. */
+:root{color-scheme:dark;--bg:#0f0f11;--card:#1a1a1d;--card2:#222226;--ink:#f2f0ec;--mute:#9a979f;--line:#2c2c31;--acc:#ee7a3c;--acc2:#ff9459}
+:root[data-mode=light],:root[data-theme=light]:not([data-mode=dark]){color-scheme:light;--bg:#f3f1ee;--card:#ffffff;--card2:#f1eeea;--ink:#17161a;--mute:#6b6870;--line:#e2ded8}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:10px max(3vw,14px)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}.nav button{background:none;border:0;padding:10px 12px;border-radius:10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.nav button.on,.nav button:hover{color:var(--ink);background:var(--card)}
+.logo{font-size:24px;font-weight:600;letter-spacing:.42em;margin-right:-.42em;white-space:nowrap}
+.tools{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;position:relative}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib i{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--acc);color:#1a0d05;font:600 11px/19px Jost;font-style:normal}
+.search{display:flex;align-items:center;gap:6px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;width:220px}
+.search input{border:0;background:none;outline:0;width:100%;font-size:16px}
+.lang{height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 10px;font-size:14px}
+.menu{display:none}
+@media(max-width:1100px){.search{width:150px}}
+@media(max-width:860px){.bar{grid-template-columns:auto minmax(0,1fr) auto}.nav{display:none;position:absolute;top:64px;left:10px;right:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;flex-direction:column}.nav.open{display:flex}.menu{display:grid}.logo{font-size:19px;letter-spacing:.3em;text-align:center}.search,.lang{display:none}}
+main{max-width:1400px;margin:0 auto;padding:24px max(3vw,14px) 60px}
+.titlerow{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:clamp(30px,3.6vw,44px);line-height:1.05;margin:0;font-weight:600;font-style:italic;letter-spacing:-.01em}
+h1 small{font-size:15px;font-style:normal;font-weight:400;color:var(--mute);margin-left:10px;letter-spacing:0}
+.sortw{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:14px}
+select{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.studio{position:sticky;top:76px;display:grid;gap:12px}
+.stage{position:relative;aspect-ratio:3/2;border-radius:22px;overflow:hidden;background:#1d1c20;border:2px solid var(--line);transition:border-color .2s,box-shadow .2s}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.stage.over{border-color:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 25%,transparent)}
+.wname{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:5px 12px;border-radius:99px}.wname:empty{display:none}
+.clear{position:absolute;right:10px;top:8px;color:#ddd}.room3d{display:grid;gap:8px}
+.picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.picker button{justify-content:center}
+.fsb{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:0;border-radius:12px;background:rgba(15,15,17,.78);backdrop-filter:blur(8px);color:#fff;font-size:14px}.fsb:hover{background:#ee7a3c;color:#1a0d05}.fsb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.room3d.fs{position:fixed;inset:0;z-index:1000;background:#0f0f11;padding:10px;grid-template-rows:minmax(0,1fr) auto}.room3d.fs .stage{aspect-ratio:auto;height:auto;min-height:0}body.fsopen{overflow:hidden}body.fsopen .studio{position:static;z-index:auto}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.modes button{min-height:40px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}.modes button.on{background:#ee7a3c;color:#1a0d05;font-weight:600}.modes svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.photo{display:grid;gap:10px}
+.phstage{position:relative;border-radius:22px;overflow:hidden;background:#1d1c20;border:2px solid var(--line);min-height:240px;display:grid;place-items:center;transition:border-color .2s,box-shadow .2s}
+.phstage.over{border-color:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 25%,transparent)}
+.phstage canvas{display:block;max-width:100%;max-height:56vh;width:auto;height:auto;touch-action:manipulation;cursor:crosshair}
+.phstage.brush canvas{touch-action:none}
+.phup{display:grid;justify-items:center;gap:8px;text-align:center;padding:34px 20px;color:var(--mute);font-size:14px;max-width:340px}
+.phup b{color:var(--ink);font-size:18px}.phbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}.phbtns .pill{cursor:pointer}.phbtns svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.phup>svg{width:46px;height:46px;fill:none;stroke:#ee7a3c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.phbar{display:grid;gap:10px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.phtools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.phtools button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font-size:13px}.phtools button.on{background:#ee7a3c;color:#1a0d05;border-color:#ee7a3c;font-weight:600}
+.phwalls{display:flex;gap:6px;flex-wrap:wrap}.phwalls:empty::before{content:'Tap a wall in the photo, then pick a design on the right.';color:var(--mute);font-size:13px}
+.phw{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 4px 0 6px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font-size:13px}.phw.on{border-color:#ee7a3c;box-shadow:0 0 0 2px #ee7a3c inset}
+.phw .wsw{width:22px;height:22px;border-radius:50%;overflow:hidden;display:block}.phw .wsw svg{display:block;width:100%;height:100%}.phw i{font-style:normal;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;color:var(--mute)}.phw i:hover{background:var(--card2);color:var(--ink)}
+.phsl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.phsl label{display:grid;gap:4px;font-size:12px;color:var(--mute)}.phsl input{width:100%;accent-color:#ee7a3c}
+.phact{display:flex;gap:8px;flex-wrap:wrap}.phact .pill{min-height:40px;font-size:14px;padding:0 14px}
+.phhint{font-size:12px;color:var(--mute);margin:0}
+.phview{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:14px}.phview>div{display:grid;gap:10px;justify-items:center;max-width:min(96vw,1100px)}.phview img{max-width:100%;max-height:78vh;border-radius:14px}.phview p{color:#ddd;font-size:14px;margin:0;text-align:center}
+body.phmode .studio{position:static}
+.phtools .more{display:none}
+@media(max-width:900px){body.phmode .studio{position:sticky}.phstage{min-height:0}.phstage canvas{max-height:30vh}.phup{padding:14px;gap:4px;font-size:12px}.phup>svg{width:30px;height:30px}.phup b{font-size:15px}.phbar{padding:8px;gap:8px}.phtools{grid-template-columns:repeat(5,minmax(0,1fr))}.phtools button{min-height:34px;font-size:12px}.phtools .more{display:block}.phbar:not(.more) .phsl,.phbar:not(.more) .phact{display:none}.phhint{display:none}.phw{min-height:30px}}
+@media(max-width:600px){.fsb span{display:none}.fsb{padding:0 10px}}
+.picker button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px 0 6px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:14px}
+.picker button.on{background:#ee7a3c;color:#1a0d05;font-weight:600}.picker .wsw{width:22px;height:22px;border-radius:6px;overflow:hidden;background:#555;display:block;flex:none}.picker .wsw svg{display:block;width:100%;height:100%}
+.dropto{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#ee7a3c;color:#1a0d05;font-weight:600;font-size:14px;padding:5px 14px;border-radius:99px;z-index:2}.dropto:empty{display:none}
+@media(max-width:600px){.picker button{padding:0 8px 0 4px;font-size:13px;min-height:34px}.picker .wsw{width:18px;height:18px}}
+.stage .cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}.stage.is3d>svg{display:none}.dimtag,.look{display:none}.is3d .dimtag{display:block;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#ee7a3c;color:#1a0d05;font-weight:600;font-size:13px;padding:4px 12px;border-radius:99px;white-space:nowrap}.is3d .look{display:block;position:absolute;right:12px;top:46px;bottom:auto;color:#eee;font-size:12px;background:rgba(0,0,0,.5);padding:3px 10px;border-radius:99px}@media(max-width:600px){.is3d .look{display:none}}
+.sizebar{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:grid;gap:12px}
+.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tab{padding:6px 14px;border-radius:10px;background:var(--acc);color:#1a0d05;font-weight:600;font-size:14px}.hint{color:var(--mute);font-size:13px}
+.dimrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dim label{font-size:13px;color:var(--mute)}
+.step{display:flex;align-items:center;gap:4px;margin-top:4px;border:1px solid var(--line);border-radius:12px;background:var(--card2);height:46px;padding:0 2px}
+.step button{width:40px;height:40px;border:0;border-radius:10px;background:none;font-size:20px}.step button:hover{background:var(--line)}
+.step input{flex:1;border:0;background:none;text-align:center;font-size:18px;font-weight:600;width:0;-moz-appearance:textfield}.step input::-webkit-inner-spin-button{display:none}
+.step span{color:var(--mute);font-size:14px}
+.range{margin-top:8px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.sum small{color:var(--mute);display:block}
+.designs{display:grid;gap:14px}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.dhead b{display:block;font-size:18px;font-weight:600}.dhead span{color:var(--mute);font-size:14px}
+#filters{display:none}#filters.open{display:block}
+.img{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:grab}.hang{touch-action:none}.dhead span b{display:inline;font-size:inherit;color:var(--acc)}
+.dragimg{position:fixed;z-index:99;width:90px;height:110px;border-radius:8px;overflow:hidden;pointer-events:none;transform:translate(-50%,-60%) rotate(-6deg);box-shadow:0 20px 40px rgba(0,0,0,.5);opacity:.92}.dragimg svg{width:100%;height:100%;display:block}
+body.dragging{cursor:grabbing;user-select:none}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.studio{top:62px;z-index:20;background:var(--bg);padding-bottom:8px;gap:8px}.stage{aspect-ratio:auto;height:28vh;min-height:170px}.sizebar{padding:10px 12px;gap:8px}.presets,.range,.tabs,.sum small{display:none!important}.stage{height:24vh}.sum{padding-top:8px}.sum .pill{min-height:40px;padding:0 14px;font-size:14px}.dim label{display:none}.dimrow{gap:8px}.step{height:40px}.step button{width:36px;height:36px}}
+aside{display:grid;gap:16px;position:sticky;top:84px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.box h3{margin:0 0 10px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.link{background:none;border:0;color:var(--mute);font-size:13px;display:inline-flex;gap:6px;align-items:center;min-height:36px}
+.link:hover{color:var(--acc)}
+.fit{border-radius:14px;overflow:hidden;aspect-ratio:4/3;position:relative;background:var(--card2)}
+.fit svg{position:absolute;inset:0;width:100%;height:100%}
+.fit .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;padding:20px}
+.fitinfo{margin-top:10px;font-size:14px}.fitinfo b{display:block;font-size:16px}
+.dims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.dims label{font-size:12px;color:var(--mute)}.dims input{width:100%;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card2);padding:0 10px;font-size:16px;margin-top:3px}
+.fitp{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--acc);color:#1a0d05;font-weight:600;font-size:15px}
+.pill:hover{background:var(--acc2)}.pill.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.group{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.group:first-of-type{border:0;margin:0;padding:0}
+.group p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.check{display:flex;align-items:center;gap:10px;min-height:36px;font-size:15px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--acc)}.check span{margin-left:auto;color:var(--mute);font-size:13px}
+.dots{display:flex;gap:8px;flex-wrap:wrap}.dotb{width:32px;height:32px;border-radius:50%;border:2px solid var(--line)}.dotb.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--bg) inset}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:none;font-size:13px}.chip.on{background:var(--acc);color:#1a0d05;border-color:var(--acc)}
+.fbtn{display:none}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static}#filters{display:none}#filters.open{display:block}.fbtn{display:inline-flex}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s;display:flex;flex-direction:column}
+.card:hover{border-color:#3d3d44;transform:translateY(-3px)}
+.card.fitting{border-color:var(--acc)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 0;position:relative;z-index:2}
+.heart{width:38px;height:38px;border-radius:50%;border:0;background:var(--card2);display:grid;place-items:center}
+.heart svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}.heart.on svg{fill:var(--acc);stroke:var(--acc)}
+.rate{font-size:13px;display:flex;gap:4px;align-items:center}.rate b{color:#f5b942}
+.tag{position:absolute;top:58px;left:12px;z-index:2;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--acc);color:#1a0d05;font-weight:600}
+.tag.sale{background:#e04848;color:#fff}
+.img{height:190px;display:grid;place-items:center;position:relative;cursor:pointer;border:0;background:none;padding:0;width:100%}
+.img .board{width:52%;height:150px;border-radius:6px;overflow:hidden;transform:rotate(-6deg);box-shadow:16px 20px 28px rgba(0,0,0,.45);transition:transform .3s}
+.card:hover .img .board{transform:rotate(-2deg) scale(1.05)}
+.img .board svg{width:100%;height:100%;display:block}
+.img .roll{transform:rotate(0);width:44%;border-radius:4px 4px 30px 30px/4px 4px 8px 8px}
+.hang{position:absolute;left:12px;top:196px;width:40px;height:40px;border-radius:50%;border:0;background:var(--acc);color:#1a0d05;display:grid;place-items:center;z-index:2}
+.hang svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.meta{padding:10px 64px 16px 14px}
+.meta small{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.meta b{display:block;font-size:16px;font-weight:500;line-height:1.25;margin:2px 0 4px}
+.pr{white-space:nowrap;font-weight:600}.pr s{color:var(--mute);font-weight:400;font-size:13px;margin-left:6px}.pr em{font-style:normal;color:var(--mute);font-weight:400;font-size:12px}
+.corner{position:absolute;right:0;bottom:0;width:62px;height:62px;border:0;border-radius:62px 0 0 0;background:var(--acc);color:#1a0d05;display:grid;place-items:end;padding:0 12px 12px 0}
+.corner svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.corner:hover{background:var(--acc2)}
+.none{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--mute)}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.7);display:none;place-items:center;padding:14px}
+.modal.open{display:grid}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:24px;width:min(920px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);position:relative}
+.sheet .pic{position:relative;min-height:320px;background:var(--card2)}.sheet .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.sheet .info{padding:24px;display:flex;flex-direction:column;gap:12px}
+.sheet h2{margin:0;font-size:28px;font-weight:600;line-height:1.1}
+.sheet ul{margin:0;padding-left:18px;color:var(--mute);font-size:14px}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:18px;z-index:3}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;height:44px}.qty button{width:44px;height:44px;border:0;background:none;font-size:18px}.qty span{min-width:32px;text-align:center}
+@media(max-width:700px){.sheet{grid-template-columns:minmax(0,1fr)}.sheet .pic{min-height:240px}}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(410px,100%);z-index:90;background:var(--card);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer header{position:static;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:none}
+.items{flex:1;overflow:auto;padding:4px 18px}
+.it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .sw{width:48px;height:56px;border-radius:8px;overflow:hidden;flex:none}.it .sw svg{width:100%;height:100%;display:block}
+.it div{flex:1}.it small{color:var(--mute);display:block;font-size:13px}
+.it .rm{border:0;background:none;color:var(--mute);min-width:44px;min-height:44px}
+.foot{padding:16px 18px;border-top:1px solid var(--line);display:grid;gap:10px}
+.note{font-size:13px;color:var(--mute);margin:0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,120px);z-index:95;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:14px;transition:transform .3s}
+.toast.show{transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:28px max(3vw,14px);color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{border-radius:16px}.top{padding:8px 8px 0}.heart{width:34px;height:34px}.img{height:130px}.img .board{height:100px}.meta{padding:8px 40px 12px 10px}.meta b{font-size:14px}.meta small{font-size:11px}.pr s{display:none}.corner{width:44px;height:44px;padding:0 9px 9px 0}.corner svg{width:18px;height:18px}.hang{top:136px;left:8px;width:36px;height:36px}.tag{top:48px;left:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="i-hanger" viewBox="0 0 24 24"><path d="M12 7a2 2 0 1 1 2-2c0 1.2-2 1.6-2 3l9 6.5c.8.6.4 1.5-.5 1.5H3.5c-.9 0-1.3-.9-.5-1.5L12 8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></symbol>
+</defs></svg>
+
+<header><div class="bar">
+  <div style="display:flex;align-items:center;gap:6px"><button class="ib menu" id="menuBtn" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+  <nav class="nav" id="nav"><button data-v="home">Home</button><button data-v="shop">Shop</button><button data-v="new" class="on">New Arrivals</button><button data-v="sale">Sale</button></nav></div>
+  <div class="logo">ZUKHRUF</div>
+  <div class="tools">
+    <select class="lang" aria-label="Language"><option>🇵🇰 EN</option><option>🇵🇰 UR</option></select>
+    <button class="ib" id="modeBtn" aria-label="Light or dark"><svg><use href="#i-sun"/></svg></button>
+    <label class="search"><svg width="18" height="18" style="fill:none;stroke:currentColor;stroke-width:1.8;flex:none"><use href="#i-search"/></svg><span class="sr">Search</span><input id="q" type="search" placeholder="Search"></label>
+    <button class="ib" id="favBtn" aria-label="Saved items"><svg><use href="#i-heart"/></svg><i id="favN">0</i></button>
+    <button class="ib" id="bagBtn" aria-label="Cart"><svg><use href="#i-bag"/></svg><i id="bagN">0</i></button>
+  </div>
+</div></header>
+
+<main>
+  <div class="titlerow">
+    <h1 id="title">New Arrivals<small id="count"></small></h1>
+    <div class="sortw"><label for="sort">Sort</label><select id="sort"><option value="new">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rate">Top rated</option></select></div>
+  </div>
+  <div class="layout">
+    <section class="studio" aria-label="Your wall">
+      <div class="modes" id="modes" role="tablist"><button class="on" data-m="3d"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D room</button><button data-m="photo"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Your wall photo</button></div>
+      <div class="photo" id="photo" hidden>
+        <div class="phstage" id="phStage"><div class="phup" id="phEmpty"><input type="file" id="phFile" accept="image/*" hidden><input type="file" id="phCam" accept="image/*" capture="environment" hidden><svg viewBox="0 0 24 24"><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3M12 15V4M7 9l5-5 5 5"/></svg><b>Upload a photo of your room</b>Take it from the front in good light. Your furniture stays exactly where it is, the design goes on the wall behind it.<div class="phbtns"><label class="pill" for="phCam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Open camera</label><label class="pill ghost" for="phFile"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Upload photo</label></div></div><canvas id="phCv" hidden></canvas><span class="dropto" id="phDrop"></span></div>
+        <div class="phbar" id="phBar" hidden>
+          <div class="phtools" role="group" aria-label="Tools"><button class="on" data-tool="wall">Tap wall</button><button data-tool="add">Brush +</button><button data-tool="erase">Eraser</button><button id="phUndo">Undo</button><button class="more" id="phMore">More</button></div>
+          <div class="phwalls" id="phWalls"></div>
+          <div class="phsl"><label>Wall detect<input type="range" id="phTol" min="8" max="70" value="26"></label><label>Pattern size<input type="range" id="phScale" min="30" max="260" value="100"></label><label>Brush size<input type="range" id="phBrush" min="4" max="90" value="24"></label></div>
+          <p class="phhint">Tap each wall you want to change. If the design spills onto furniture, use the Eraser on it; if a corner is missed, use Brush +.</p>
+          <div class="phact"><button class="pill ghost" id="phBefore">Hold to see before</button><button class="pill ghost" id="phNewCam">Camera</button><button class="pill ghost" id="phNew">New photo</button><button class="pill" id="phSave">Save picture</button></div>
+        </div>
+      </div>
+      <div class="room3d" id="room3d"><div class="stage" id="stage"><svg id="wall" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" aria-label="Your wall"></svg><span class="wname" id="wname" hidden></span><button class="fsb" id="fsBtn" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button><span class="dropto" id="dropto"></span><span class="look">Swipe to turn around the room · tap a wall to pick it</span><button class="link clear" id="fitClear">Clear wall</button></div><div class="picker" id="picker" role="group" aria-label="Choose a wall"></div></div>
+      <div class="sizebar">
+        <div class="tabs" role="tablist"><span class="tab on">Wall size</span><span class="hint">Pick a wall above, change its size here and the room resizes</span></div>
+        <div class="dimrow">
+          <div class="dim"><label for="ww">Width</label><div class="step"><button data-step="w,-1" aria-label="Narrower">−</button><input id="ww" type="number" min="1" max="60" inputmode="decimal"><span>ft wide</span><button data-step="w,1" aria-label="Wider">+</button></div><input class="range" id="rw" type="range" min="2" max="40" aria-label="Width slider"></div>
+          <div class="dim"><label for="wh">Height</label><div class="step"><button data-step="h,-1" aria-label="Shorter">−</button><input id="wh" type="number" min="1" max="20" inputmode="decimal"><span>ft high</span><button data-step="h,1" aria-label="Taller">+</button></div><input class="range" id="rh" type="range" min="6" max="20" aria-label="Height slider"></div>
+        </div>
+        <div class="chips presets" id="presets"></div>
+        <div class="sum" id="sum"></div>
+      </div>
+    </section>
+    <section class="designs" aria-label="All designs">
+      <div class="dhead"><div><b>All designs</b><span>Hold a design's <b>picture</b> with your finger or mouse and drag it onto the wall.</span></div><button class="pill ghost" id="fBtn">Filters</button></div>
+      <section class="box" id="filters" aria-label="Filters">
+        <h3>Filters <button class="link" id="reset"><svg width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:2"><use href="#i-reset"/></svg>Reset Filters</button></h3>
+        <div class="group"><p>Category</p><div id="cats"></div></div>
+        <div class="group"><p>Colour</p><div class="dots" id="cols"></div></div>
+        <div class="group"><p>Room</p><div class="chips" id="rooms"></div></div>
+        <div class="group"><p>Max price: <b id="maxL"></b></p><input type="range" id="max" min="1000" max="10000" step="500" aria-label="Maximum price"></div>
+      </section>
+      <section class="grid" id="grid" aria-live="polite"></section>
+    </section>
+  </div>
+</main>
+<footer>Zukhruf · wallpaper, wall panels and interior finishes · Sample store: names, prices and products are placeholders.</footer>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="drawer" id="drawer" aria-label="Cart"><header><b style="font-size:20px" id="dTitle">Your cart</b><button class="ib" id="dClose" aria-label="Close">✕</button></header><div class="items" id="items"></div>
+  <div class="foot" id="dFoot"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const rs=n=>'Rs '+Math.round(n).toLocaleString('en-IN');
+let uid=0;
+function pat(id,t,a,b){const P=(w,h,body)=>`<pattern id="${id}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"><rect width="${w}" height="${h}" fill="${a}"/>${body}</pattern>`;
+ switch(t){
+ case'fluted':return P(14,10,`<rect width="4" height="10" fill="${b}" opacity=".45"/><rect x="9" width="3" height="10" fill="#fff" opacity=".18"/>`);
+ case'slat':return P(26,10,`<rect x="21" width="5" height="10" fill="${b}"/><rect width="3" height="10" fill="#fff" opacity=".12"/>`);
+ case'marble':return P(160,160,`<path d="M-10 40q40-30 70 10t90-20 40 30M-10 120q30 20 60-10t70 20 60-30" stroke="${b}" stroke-width="2" fill="none" opacity=".55"/><path d="M20 0q10 60 60 80t50 80M100 0q-20 40 10 70" stroke="${b}" stroke-width=".8" fill="none" opacity=".6"/>`);
+ case'wave':return P(60,24,`<path d="M0 12q15-12 30 0t30 0v12h-60z" fill="${b}" opacity=".45"/><path d="M0 12q15-12 30 0t30 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".35"/>`);
+ case'geo':return P(30,26,`<path d="M0 0h30l-15 26z" fill="${b}" opacity=".35"/><path d="M0 0l15 26h-15z" fill="#fff" opacity=".12"/>`);
+ case'damask':return P(44,56,`<path d="M22 6q12 14 0 22q-12-8 0-22zM22 30q10 10 0 22q-10-12 0-22z" fill="${b}" opacity=".8"/><circle cx="0" cy="28" r="4" fill="${b}" opacity=".6"/><circle cx="44" cy="28" r="4" fill="${b}" opacity=".6"/>`);
+ case'stripe':return P(24,10,`<rect width="9" height="10" fill="${b}"/><rect x="11" width="1.5" height="10" fill="${b}" opacity=".5"/>`);
+ case'leaf':return P(60,60,`<path d="M10 50q5-30 30-40q-5 30-30 40z" fill="${b}" opacity=".85"/><path d="M40 58q0-16 16-22q-2 16-16 22z" fill="${b}" opacity=".55"/>`);
+ case'gold':return P(70,10,`<rect width="3" height="10" fill="#e3b54e"/><rect x="3" width="1" height="10" fill="#8a6326"/>`);
+ case'stone':return P(70,40,`<path d="M0 0h32v18h-32zM34 0h36v14h-36zM0 20h20v20h-20zM22 20h28v20h-28zM52 16h18v24h-18z" fill="${b}" opacity=".5"/>`);
+ case'brick':return P(48,24,`<rect x="1" y="1" width="46" height="10" rx="1" fill="${b}"/><rect x="-23" y="13" width="46" height="10" rx="1" fill="${b}" opacity=".85"/><rect x="25" y="13" width="46" height="10" rx="1" fill="${b}" opacity=".7"/>`);
+ default:return P(20,20,'');}}
+function board(p,w=100,h=130){const id='t'+(uid++);return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${pat(id,p.t,p.a,p.b)}<linearGradient id="l${id}" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#${id})"/><rect width="${w}" height="${h}" fill="url(#l${id})"/></svg>`}
+function room(p,kind){const id='r'+(uid++);
+ const F={Living:`<rect x="110" y="188" width="180" height="46" rx="10" fill="#e9e2d6"/><rect x="100" y="200" width="200" height="38" rx="12" fill="#d8cfc0"/><rect x="104" y="184" width="22" height="52" rx="8" fill="#cfc4b2"/><rect x="274" y="184" width="22" height="52" rx="8" fill="#cfc4b2"/><rect x="140" y="178" width="34" height="26" rx="6" fill="#ee7a3c"/><rect x="230" y="178" width="34" height="26" rx="6" fill="#3a3a40"/><rect x="320" y="150" width="4" height="94" fill="#2a1a12"/><path d="M308 150h28l-6-22h-16z" fill="#f2d48a"/><rect x="50" y="210" width="26" height="34" rx="4" fill="#c9b89a"/><path d="M63 210q-20-30-6-56q10 24 6 56zM63 210q18-26 4-50q-12 22-4 50z" fill="#3f7a4a"/>`,
+ Bedroom:`<rect x="110" y="150" width="180" height="60" rx="8" fill="#5a3a26"/><rect x="100" y="200" width="200" height="40" rx="6" fill="#f1ebe2"/><rect x="100" y="216" width="200" height="24" rx="4" fill="#ee7a3c"/><rect x="125" y="188" width="56" height="18" rx="8" fill="#fff"/><rect x="219" y="188" width="56" height="18" rx="8" fill="#fff"/>`,
+ Office:`<rect x="120" y="196" width="160" height="8" fill="#2a1a12"/><rect x="128" y="204" width="6" height="40" fill="#2a1a12"/><rect x="266" y="204" width="6" height="40" fill="#2a1a12"/><rect x="170" y="160" width="60" height="36" rx="3" fill="#111"/><rect x="174" y="164" width="52" height="28" fill="#3a5a7a"/><rect x="186" y="212" width="30" height="32" rx="6" fill="#ee7a3c"/>`,
+ Kitchen:`<rect x="60" y="180" width="280" height="64" fill="#e9e4dc"/><rect x="60" y="176" width="280" height="8" fill="#2a2a2e"/><rect x="80" y="196" width="60" height="40" rx="2" fill="#d8d2c8"/><rect x="170" y="196" width="60" height="40" rx="2" fill="#d8d2c8"/><rect x="260" y="196" width="60" height="40" rx="2" fill="#d8d2c8"/><circle cx="200" cy="90" r="14" fill="#f2d48a"/><line x1="200" y1="0" x2="200" y2="76" stroke="#555"/>`};
+ return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${pat(id,p.t,p.a,p.b)}<linearGradient id="f${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a07a54"/><stop offset="1" stop-color="#4a3020"/></linearGradient><radialGradient id="g${id}" cx=".5" cy="0" r=".95"><stop offset="0" stop-color="#fff6d8" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>
+ <rect width="400" height="244" fill="url(#${id})"/><rect width="400" height="244" fill="url(#g${id})"/><rect y="236" width="400" height="8" fill="#eeeae4"/><rect y="244" width="400" height="56" fill="url(#f${id})"/><ellipse cx="200" cy="258" rx="140" ry="10" fill="#000" opacity=".25"/>${F[kind]||F.Living}</svg>`}
+
+// ---------- catalogue ----------
+// [name, category, texture, base, detail, price, oldPrice, unit, rating, colour family, rooms, days since added, coverage sq ft per unit]
+const RAW=[
+['Fluted Walnut Panel','WPC Panel','fluted','#7a4a2a','#3e2212',3200,3800,'piece',4.6,'Wood','Living Bedroom',2,29],
+['Charcoal Slat Panel','WPC Panel','slat','#3a3634','#141212',3800,0,'piece',4.3,'Black','Office Living',5,29],
+['Statuario Marble Sheet','PVC Marble','marble','#f2efe9','#8a8a8a',4600,5400,'sheet',4.8,'White','Kitchen Living',1,32],
+['Nero Marquina Sheet','PVC Marble','marble','#1e1c1c','#c9c2b6',4900,0,'sheet',4.5,'Black','Kitchen Bedroom',9,32],
+['3D Wave White','3D Panel','wave','#ecebe7','#9c9a92',1800,0,'piece',3.9,'White','Living Office',3,5],
+['Prism 3D Panel','3D Panel','geo','#e9e4da','#8a8070',2100,2600,'piece',4.1,'White','Office',12,5],
+['Royal Damask Roll','Wallpaper','damask','#6e0f22','#d9a441',5500,0,'roll',4.7,'Red','Bedroom Living',4,57],
+['Botanical Green Roll','Wallpaper','leaf','#e8efe2','#3f7a4a',4900,5600,'roll',4.4,'Green','Bedroom Kitchen',6,57],
+['Sand Pinstripe Roll','Wallpaper','stripe','#f3e6d2','#c9a27a',3600,0,'roll',4.0,'Beige','Bedroom Office',14,57],
+['Art Deco Navy Roll','Wallpaper','geo','#1f3a5a','#d9a441',4200,0,'roll',4.6,'Blue','Living Bedroom',7,57],
+['Fluted Oak Panel','WPC Panel','fluted','#c49a6a','#8a6036',3000,0,'piece',4.2,'Wood','Living Office',10,29],
+['Gold Strip Black Panel','WPC Panel','gold','#1c1a1a','#000',4200,4900,'piece',4.9,'Black','Living',0,29],
+['Stone Cladding Panel','3D Panel','stone','#bfb3a2','#6e6252',2900,0,'piece',4.3,'Beige','Living Kitchen',8,5],
+['Red Brick Panel','3D Panel','brick','#e8ddd0','#a8553a',2400,0,'piece',4.0,'Red','Kitchen Office',16,5],
+['Gold Beading Moulding','Moulding','gold','#f6f1e8','#000',1500,0,'10 ft',4.4,'Beige','Bedroom Living',11,10],
+['Emerald Damask Roll','Wallpaper','damask','#1f4a3a','#e3c37a',5200,6000,'roll',4.8,'Green','Bedroom Living',2,57]];
+const ITEMS=RAW.map(([n,c,t,a,b,p,o,u,r,col,rooms,age,cov],i)=>({i,n,c,t,a,b,p,o,u,r,col,rooms:rooms.split(' '),age,cov}));
+const CATS=['Wallpaper','WPC Panel','PVC Marble','3D Panel','Moulding'];
+const COLS={White:'#efece6',Black:'#1c1a1a',Wood:'#8a5a32',Beige:'#d8c3a0',Red:'#8d1a26',Green:'#2f6a4a',Blue:'#1f3a5a'};
+const ROOMS=['Living','Bedroom','Office','Kitchen'];
+
+// ---------- state ----------
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let S={view:'new',cats:[],col:'',room:'',max:10000,sort:'new',q:''};
+let fav=load('dw-fav',[]),cart=load('dw-cart',[]),fitI=load('dw-fit',0),dims=load('dw-dims',[12,9]);
+if(!ITEMS[fitI])fitI=0;
+
+// ---------- filters ui ----------
+function drawFilters(){
+ $('#cats').innerHTML=CATS.map(c=>`<label class="check"><input type="checkbox" value="${c}" ${S.cats.includes(c)?'checked':''}>${c}<span>${ITEMS.filter(x=>x.c==c).length}</span></label>`).join('');
+ $('#cols').innerHTML=Object.entries(COLS).map(([k,v])=>`<button class="dotb ${S.col==k?'on':''}" data-col="${k}" style="background:${v}" aria-label="${k}" title="${k}"></button>`).join('');
+ $('#rooms').innerHTML=ROOMS.map(r=>`<button class="chip ${S.room==r?'on':''}" data-room="${r}">${r}</button>`).join('');
+ $('#max').value=S.max;$('#maxL').textContent=rs(S.max)}
+$('#cats').addEventListener('change',()=>{S.cats=[...document.querySelectorAll('#cats input:checked')].map(i=>i.value);drawGrid()});
+$('#cols').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(b){S.col=S.col==b.dataset.col?'':b.dataset.col;drawFilters();drawGrid()}});
+$('#rooms').addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(b){S.room=S.room==b.dataset.room?'':b.dataset.room;drawFilters();drawGrid()}});
+$('#max').addEventListener('input',e=>{S.max=+e.target.value;$('#maxL').textContent=rs(S.max);drawGrid()});
+$('#reset').onclick=()=>{S={...S,cats:[],col:'',room:'',max:10000,q:''};$('#q').value='';drawFilters();drawGrid()};
+$('#sort').onchange=e=>{S.sort=e.target.value;drawGrid()};
+$('#q').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase();drawGrid()});
+$('#fBtn').onclick=()=>$('#filters').classList.toggle('open');
+$('#menuBtn').onclick=()=>$('#nav').classList.toggle('open');
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;S.view=b.dataset.v;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x==b));$('#nav').classList.remove('open');drawGrid()});
+
+// ---------- grid ----------
+const TITLES={home:'All Products',shop:'Shop',new:'New Arrivals',sale:'Sale'};
+function list(){let L=ITEMS.filter(x=>(!S.cats.length||S.cats.includes(x.c))&&(!S.col||x.col==S.col)&&(!S.room||x.rooms.includes(S.room))&&x.p<=S.max&&(!S.q||(x.n+' '+x.c+' '+x.col).toLowerCase().includes(S.q)));
+ if(S.view=='new')L=L.filter(x=>x.age<=7);if(S.view=='sale')L=L.filter(x=>x.o);
+ const f={new:(a,b)=>a.age-b.age,low:(a,b)=>a.p-b.p,high:(a,b)=>b.p-a.p,rate:(a,b)=>b.r-a.r}[S.sort];return L.sort(f)}
+function card(x){const roll=x.u=='roll';return `<article class="card ${x.i==fitI?'fitting':''}">
+ <div class="top"><button class="heart ${fav.includes(x.i)?'on':''}" data-fav="${x.i}" aria-label="Save ${x.n}"><svg><use href="#i-heart"/></svg></button><span class="rate"><b>★</b>${x.r.toFixed(1)}</span></div>
+ ${x.age<=3?'<span class="tag">New</span>':x.o?'<span class="tag sale">Sale</span>':''}
+ <button class="img" data-open="${x.i}" aria-label="View ${x.n}"><div class="board ${roll?'roll':''}">${board(x)}</div></button>
+ <button class="hang" data-fit="${x.i}" aria-label="Try ${x.n} in the fitting room" title="Try on wall"><svg><use href="#i-hanger"/></svg></button>
+ <div class="meta"><small>${x.c}</small><b>${x.n}</b><span class="pr">${rs(x.p)}${x.o?`<s>${rs(x.o)}</s>`:''} <em>/ ${x.u}</em></span></div>
+ <button class="corner" data-add="${x.i}" aria-label="Add ${x.n} to cart"><svg><use href="#i-bag"/></svg></button></article>`}
+function drawGrid(){const L=list();$('#title').firstChild.textContent=TITLES[S.view];$('#count').textContent=L.length+' products';
+ $('#grid').innerHTML=L.length?L.map(card).join(''):`<div class="none"><b style="display:block;font-size:18px;color:var(--ink)">Nothing matches these filters</b>Try another colour or a higher price, or <button class="link" data-resetall style="color:var(--acc)">reset all filters</button>.</div>`}
+$('#grid').addEventListener('click',e=>{let b;if(noClick)return;
+ if(b=e.target.closest('[data-fav]')){toggleFav(+b.dataset.fav);return}
+ if(b=e.target.closest('[data-fit]')){setFit(+b.dataset.fit);return}
+ if(b=e.target.closest('[data-add]')){addCart(+b.dataset.add,1);return}
+ if(b=e.target.closest('[data-open]')){openItem(+b.dataset.open);return}
+ if(e.target.closest('[data-resetall]'))$('#reset').click()});
+
+// ---------- wall studio: a room with four walls ----------
+const WALLS=[['back','Back'],['left','Left'],['right','Right'],['front','Front']];
+const PRESETS=[['Bedroom',12,9],['Living room',16,10],['TV wall',10,9],['Lounge',20,11],['Office',14,10]];
+let ROOM=load('dw-room',null);
+if(!ROOM||!ROOM.walls)ROOM={RW:14,RD:13,RH:9.5,sel:'back',walls:{back:fitI>=0?fitI:0,left:-1,right:-1,front:-1}};
+const saveRoom=()=>store('dw-room',ROOM);
+const wallSize=k=>k=='back'||k=='front'?[ROOM.RW,ROOM.RH]:[ROOM.RD,ROOM.RH];
+function pull(){dims=wallSize(ROOM.sel);fitI=ROOM.walls[ROOM.sel]}
+pull();
+function units(x,d=dims){return Math.max(1,Math.ceil(d[0]*d[1]*1.08/x.cov))}
+function wallCost(k){const i=ROOM.walls[k],x=ITEMS[i];return x?units(x,wallSize(k))*x.p:0}
+function drawSum(){const x=ITEMS[fitI],a=dims[0]*dims[1],all=WALLS.reduce((s,[k])=>s+wallCost(k),0),n=WALLS.filter(([k])=>ITEMS[ROOM.walls[k]]).length;
+ $('#sum').innerHTML=x?`<div><small>${WALLS.find(w=>w[0]==ROOM.sel)[1]} wall · ${a} sq ft · ${units(x)} ${x.u}${units(x)>1&&!x.u.includes(' ')?'s':''} incl. 8% extra</small><span class="pr" style="font-size:20px">${rs(units(x)*x.p)}</span>${n>1?`<small>All ${n} walls: <b class="pr" style="color:var(--ink)">${rs(all)}</b></small>`:''}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${n>1?'<button class="pill ghost" id="allAdd">Add all walls</button>':''}<button class="pill" id="fitAdd">Add this wall</button></div>`
+  :`<div><small>${WALLS.find(w=>w[0]==ROOM.sel)[1]} wall · ${a} sq ft</small><span style="color:var(--mute)">Drag a design onto this wall to see its price</span></div>`}
+function syncDims(){const side=ROOM.sel=='left'||ROOM.sel=='right';
+ $('label[for=ww]').textContent=(side?'Side wall':'Wall')+' width';
+ [['ww',dims[0]],['wh',dims[1]],['rw',dims[0]],['rh',dims[1]]].forEach(([id,v])=>{const el=document.getElementById(id);if(el!==document.activeElement)el.value=v});
+ $('#presets').innerHTML=PRESETS.map(([n,w,h])=>`<button class="chip ${dims[0]==w&&dims[1]==h?'on':''}" data-pre="${w},${h}">${n} ${w}×${h}</button>`).join('')}
+function setDims(w,h){w=Math.round(Math.max(4,Math.min(40,w))*2)/2;h=Math.round(Math.max(7,Math.min(16,h))*2)/2;
+ if(ROOM.sel=='left'||ROOM.sel=='right')ROOM.RD=w;else ROOM.RW=w;ROOM.RH=h;saveRoom();pull();syncDims();drawWall();drawSum()}
+function drawPicker(){$('#picker').innerHTML=WALLS.map(([k,n])=>{const x=ITEMS[ROOM.walls[k]];return `<button class="${k==ROOM.sel?'on':''}" data-wall="${k}"><span class="wsw">${x?board(x,22,22):''}</span>${n}</button>`}).join('')}
+function drawFit(){pull();syncDims();drawWall();drawSum();drawPicker();$('#fitClear').hidden=!ITEMS[fitI];
+ document.querySelectorAll('.card').forEach(c=>c.classList.toggle('fitting',+c.querySelector('[data-fit]')?.dataset.fit===fitI))}
+function selWall(k){if(ROOM.sel==k)return;ROOM.sel=k;saveRoom();if(R){R.target=nearA(WANG[k]);R.pitch=0}drawFit()}
+function setFit(i,k){if(PH.on){PH.apply(i);return}if(k)ROOM.sel=k;ROOM.walls[ROOM.sel]=i;saveRoom();drawFit();toast(ITEMS[i].n+' on the '+ROOM.sel+' wall')}
+document.querySelector('.sizebar').addEventListener('click',e=>{let b;if(b=e.target.closest('[data-step]')){const [d,v]=b.dataset.step.split(',');setDims(dims[0]+(d=='w'?+v:0),dims[1]+(d=='h'?+v:0))}if(b=e.target.closest('[data-pre]')){const [w,h]=b.dataset.pre.split(',');setDims(+w,+h)}
+ if(e.target.closest('#fitAdd'))addCart(fitI,units(ITEMS[fitI]));
+ if(e.target.closest('#allAdd'))WALLS.forEach(([k])=>{const x=ITEMS[ROOM.walls[k]];if(x)addCart(x.i,units(x,wallSize(k)))})});
+['ww','wh','rw','rh'].forEach(id=>document.getElementById(id).addEventListener('input',e=>{const v=+e.target.value;if(!v||(id[0]=='w'&&v<4))return;setDims(id[1]=='w'?v:dims[0],id[1]=='h'?v:dims[1])}));
+['ww','wh'].forEach(id=>document.getElementById(id).addEventListener('blur',()=>{syncDims()}));
+$('#fitClear').onclick=()=>{ROOM.walls[ROOM.sel]=-1;saveRoom();drawFit();drawGrid()};
+function setFS(on){const el=$('#room3d');el.classList.toggle('fs',on);document.body.classList.toggle('fsopen',on);$('#fsBtn span').textContent=on?'Exit full screen':'Full screen';$('#fsBtn').setAttribute('aria-label',on?'Exit full screen':'Full screen');
+ try{if(on&&el.requestFullscreen)el.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
+$('#fsBtn').onclick=()=>setFS(!$('#room3d').classList.contains('fs'));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#room3d').classList.contains('fs'))setFS(false)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#room3d').classList.contains('fs'))setFS(false)});
+$('#picker').addEventListener('click',e=>{const b=e.target.closest('[data-wall]');if(b)selWall(b.dataset.wall)});
+
+// ---------- 2D fallback (if 3D cannot load) ----------
+function drawWall2D(){const x=ITEMS[fitI],[w,h]=dims,k=Math.min(500/w,280/h),W=w*k,H=h*k,x0=300-W/2,y0=345-H,id='w'+(uid++),sc=Math.max(.35,Math.min(1.6,k/26));
+ let s=`<defs>${x?pat(id,x.t,x.a,x.b).replace('<pattern ',`<pattern patternTransform="scale(${sc.toFixed(3)})" `):''}</defs><rect width="600" height="345" fill="#2b2a2f"/><rect y="345" width="600" height="55" fill="#5a3e2a"/>`;
+ s+=x?`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="url(#${id})"/>`:`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#e9e4dc"/><text x="300" y="${y0+H/2}" text-anchor="middle" font-family="Jost" font-size="17" fill="#6b6870">Drag a design here</text>`;
+ s+=`<text x="300" y="${y0-10}" text-anchor="middle" font-family="Jost" font-size="14" fill="#ee7a3c">${w} ft × ${h} ft</text>`;$('#wall').innerHTML=s}
+
+// ---------- realistic 3D room ----------
+let R=null;const TEXC={};
+function texCanvas(x){if(TEXC[x.i])return TEXC[x.i].ready?TEXC[x.i]:null;
+ const m=pat('q',x.t,x.a,x.b).match(/width="(\d+)" height="(\d+)"/),tw=+m[1],th=+m[2],K=2;
+ const cw=tw*Math.max(1,Math.round(256/tw)),ch=th*Math.max(1,Math.round(256/th));
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${cw*K}" height="${ch*K}" viewBox="0 0 ${cw} ${ch}"><defs>${pat('q',x.t,x.a,x.b)}</defs><rect width="${cw}" height="${ch}" fill="url(#q)"/></svg>`;
+ const c=document.createElement('canvas');c.width=cw*K;c.height=ch*K;const e=TEXC[x.i]={c,cw,ch,ready:false};
+ const img=new Image();img.onload=()=>{c.getContext('2d').drawImage(img,0,0);e.ready=true;if(R)drawWall()};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);return null}
+function noiseCanvas(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);return c}
+const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);
+function floorCanvas(){return noiseCanvas(1024,1024,(g,w,h)=>{const tones=['#9b7353','#8c6646','#a57d5b','#86603f','#946c4c','#7f5a3c'];
+ for(let r=0;r<8;r++){let x=-(r*211)%400;while(x<w){const L=380+rnd()*300;g.fillStyle=tones[Math.floor(rnd()*tones.length)];g.fillRect(x,r*128,L,128);
+  for(let k=0;k<26;k++){g.strokeStyle=`rgba(${rnd()<.5?'40,25,15':'255,230,200'},${.04+rnd()*.06})`;g.lineWidth=1+rnd()*2;g.beginPath();const y=r*128+rnd()*128;g.moveTo(x,y);g.bezierCurveTo(x+L*.3,y+rnd()*8-4,x+L*.6,y+rnd()*8-4,x+L,y+rnd()*6-3);g.stroke()}
+  g.fillStyle='rgba(20,10,5,.55)';g.fillRect(x,r*128,2,128);x+=L}
+  g.fillStyle='rgba(20,10,5,.5)';g.fillRect(0,r*128,w,2)}})}
+function rugCanvas(){return noiseCanvas(512,320,(g,w,h)=>{g.fillStyle='#cfc4b3';g.fillRect(0,0,w,h);for(let i=0;i<9000;i++){g.fillStyle=`rgba(${rnd()<.5?'90,80,70':'255,255,255'},.08)`;g.fillRect(rnd()*w,rnd()*h,2,2)}
+ g.strokeStyle='#8f8270';g.lineWidth=10;g.strokeRect(22,22,w-44,h-44);g.lineWidth=3;g.strokeRect(40,40,w-80,h-80)})}
+function plasterCanvas(base){return noiseCanvas(256,256,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<5000;i++){g.fillStyle=`rgba(${rnd()<.5?'0,0,0':'255,255,255'},.025)`;g.fillRect(rnd()*w,rnd()*h,3,3)}})}
+function tex(c,rx,ry,srgb=true){const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=R?R.aniso:4;return t}
+function init3D(){if(!window.THREE)return false;try{
+ const st=$('#stage'),cv=document.createElement('canvas');cv.className='cv';st.prepend(cv);
+ const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});const dpr=Math.min(innerWidth<700?1.5:2,devicePixelRatio);renderer.setPixelRatio(dpr);
+ renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.92;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
+ const scene=new THREE.Scene();scene.background=new THREE.Color('#111');
+ if(THREE.RoomEnvironment){const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture}
+ const camera=new THREE.PerspectiveCamera(62,1,.1,200);
+ R={dpr,renderer,scene,camera,group:new THREE.Group(),yaw:0,pitch:0,aniso:renderer.capabilities.getMaxAnisotropy(),cur:null,walls:{},
+  floorC:floorCanvas(),rugC:rugCanvas(),plC:plasterCanvas('#e9e4dc'),ceilC:plasterCanvas('#f7f5f1')};
+ scene.add(R.group);
+ R.tvC=document.createElement('canvas');R.tvC.width=1024;R.tvC.height=576;R.tvTex=new THREE.CanvasTexture(R.tvC);R.tvTex.encoding=THREE.sRGBEncoding;R.tvTex.userData.keep=true;R.tvT=0;drawTV(0);requestAnimationFrame(tvLoop);
+ new ResizeObserver(()=>{const r=st.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();R.bo=null;R.renderer.shadowMap.needsUpdate=true;anim()}).observe(st);
+ let p=null;
+ cv.addEventListener('pointerdown',e=>{p={x:e.clientX,y:e.clientY,a:R.target,pitch:R.pitch,m:false};cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!p)return;if(Math.hypot(e.clientX-p.x,e.clientY-p.y)>5)p.m=true;if(!R.lowres&&R.dpr>1){R.lowres=true;R.renderer.setPixelRatio(1)}R.target=p.a+(e.clientX-p.x)*.0065;R.pitch=Math.max(-.3,Math.min(.35,p.pitch-(e.clientY-p.y)*.003));R.fast=true;anim()});
+ cv.addEventListener('pointerup',e=>{if(!p)return;if(!p.m){const k=wallAt(e);if(k)selWall(k)}else snapWall();p=null});cv.addEventListener('pointercancel',()=>{if(p&&p.m)snapWall();p=null});
+ st.classList.add('is3d');return true}catch(err){console.warn(err);R=null;return false}}
+function wallAt(e){if(!R)return null;const r=R.renderer.domElement.getBoundingClientRect();const v=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+ const rc=new THREE.Raycaster();rc.setFromCamera(v,R.camera);const hit=rc.intersectObjects(Object.values(R.walls),false)[0];return hit?hit.object.userData.wall:null}
+const MAT=(o)=>new THREE.MeshStandardMaterial({roughness:.8,envMapIntensity:.6,...o});
+function rbox(w,h,d,r,mat,x,y,z,g){const G=THREE.RoundedBoxGeometry?new THREE.RoundedBoxGeometry(w,h,d,4,Math.min(r,w/2,h/2,d/2)):new THREE.BoxGeometry(w,h,d);const m=new THREE.Mesh(G,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;g.add(m);return m}
+function build3D(){const G=R.group;G.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){[].concat(o.material).forEach(m=>{m.map&&!(m.map.userData&&m.map.userData.keep)&&m.map.dispose();m.bumpMap&&m.bumpMap!==m.map&&m.bumpMap.dispose();m.dispose()})}});G.clear();R.walls={};R.ow=null;R.bo=null;
+ const {RW,RD,RH}=ROOM;
+ // floor, ceiling
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(RW,RD),MAT({map:tex(R.floorC,RW/6,RD/6),bumpMap:tex(R.floorC,RW/6,RD/6,false),bumpScale:.01,roughness:.42,envMapIntensity:.9}));fl.rotation.x=-Math.PI/2;fl.position.set(0,0,RD/2);fl.receiveShadow=true;G.add(fl);
+ const ce=new THREE.Mesh(new THREE.PlaneGeometry(RW,RD),MAT({map:tex(R.ceilC,RW/4,RD/4),roughness:.95}));ce.rotation.x=Math.PI/2;ce.position.set(0,RH,RD/2);G.add(ce);
+ // walls
+ const defs={back:{p:[0,RH/2,0],r:0,w:RW},front:{p:[0,RH/2,RD],r:Math.PI,w:RW},left:{p:[-RW/2,RH/2,RD/2],r:Math.PI/2,w:RD},right:{p:[RW/2,RH/2,RD/2],r:-Math.PI/2,w:RD}};
+ for(const [k,d] of Object.entries(defs)){const x=ITEMS[ROOM.walls[k]];let m;
+  const tc=x&&texCanvas(x);
+  if(tc){const ft=3/256,rx=d.w/(tc.cw*ft),ry=RH/(tc.ch*ft),relief={fluted:.035,slat:.06,wave:.05,stone:.06,brick:.05,geo:.03,damask:.006,leaf:.006,stripe:.004,marble:.002,gold:.02}[x.t]||.01;
+   m=MAT({map:tex(tc.c,rx,ry),bumpMap:tex(tc.c,rx,ry,false),bumpScale:relief,roughness:x.t=='marble'?.12:x.c=='Wallpaper'?.75:.55,metalness:x.t=='gold'?.15:0,envMapIntensity:x.t=='marble'?1.2:.6})}
+  else m=MAT({map:tex(R.plC,d.w/4,RH/4),roughness:.92});
+  const w=new THREE.Mesh(new THREE.PlaneGeometry(d.w,RH),m);w.position.set(...d.p);w.rotation.y=d.r;w.receiveShadow=true;w.userData.wall=k;G.add(w);R.walls[k]=w;
+  // skirting board
+  const sk=new THREE.Mesh(new THREE.BoxGeometry(d.w,.33,.06),MAT({color:'#f3efe9',roughness:.5}));sk.position.set(...d.p);sk.position.y=.165;sk.rotation.y=d.r;sk.translateZ(.03);sk.receiveShadow=true;G.add(sk)}
+ // selected wall outline glow
+ R.defs=defs;outline();
+ // ceiling LED cove
+ const led=MAT({color:'#fff',emissive:'#ffe3b8',emissiveIntensity:1.6});
+ [[RW-1,.06,.06,0,RH-.4,.5],[RW-1,.06,.06,0,RH-.4,RD-.5]].forEach(([a,b,c,x,y,z])=>{const s=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),led);s.position.set(x,y,z);G.add(s)});
+ // lights
+ G.add(new THREE.HemisphereLight('#fff6e8','#5a4636',.35));
+ const spots=innerWidth<700?[[-RW/4,RD*.4],[RW/4,RD*.4]]:[[-RW/4,RD*.3],[RW/4,RD*.3],[-RW/4,RD*.72],[RW/4,RD*.72]];
+ spots.forEach(([x,z],i)=>{const s=new THREE.SpotLight('#ffe8c8',.5,0,1.05,.85,1);s.position.set(x,RH-.05,z);s.target.position.set(x*1.2,0,z*.8);if(i<2){s.castShadow=true;s.shadow.mapSize.set(1024,1024);s.shadow.bias=-.0004;s.shadow.radius=4}G.add(s,s.target);
+  const can=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.04,24),MAT({color:'#fff',emissive:'#fff1da',emissiveIntensity:2}));can.position.set(x,RH-.02,z);G.add(can)});
+ const fill=new THREE.DirectionalLight('#fff',.35);fill.position.set(0,RH,RD*1.4);G.add(fill);
+ furnish(G,RW,RD,RH);R.renderer.shadowMap.needsUpdate=true;anim()}
+// the LED screen: brand name with moving light, like a running display
+function drawTV(t){const g=R.tvC.getContext('2d'),W=1024,H=576,s=t/1000;
+ const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#090912');bg.addColorStop(.5,'#1a0b1e');bg.addColorStop(1,'#0b1424');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.save();g.globalCompositeOperation='lighter';
+ for(let i=0;i<5;i++){const x=((s*120+i*260)%(W+500))-250;const gr=g.createLinearGradient(x-120,0,x+120,0);gr.addColorStop(0,'rgba(238,122,60,0)');gr.addColorStop(.5,`rgba(${i%2?'238,122,60':'120,140,255'},.16)`);gr.addColorStop(1,'rgba(238,122,60,0)');g.fillStyle=gr;g.save();g.translate(x,H/2);g.rotate(-.35);g.fillRect(-120,-H,240,H*2);g.restore()}
+ for(let i=0;i<40;i++){const px=(i*97+s*(20+i%7*9))%W,py=(i*53+Math.sin(s+i)*30+H)%H,r=1+(i%4);g.fillStyle=`rgba(255,${200+i%50},${150+i%90},${.25+.25*Math.sin(s*2+i)})`;g.beginPath();g.arc(px,py,r,0,7);g.fill()}
+ g.restore();
+ const txt='ZUKHRUF';g.font='600 150px Jost, Futura, Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';
+ const tg=g.createLinearGradient(0,0,W,0),o=(s*.35)%1;[0,.5,1].forEach(k=>{const p=(k+o)%1;});
+ tg.addColorStop(0,'#b8862f');tg.addColorStop(Math.max(0,Math.min(1,o-.08)),'#d9a441');tg.addColorStop(o,'#fff3cf');tg.addColorStop(Math.min(1,o+.08),'#d9a441');tg.addColorStop(1,'#b8862f');
+ g.shadowColor='rgba(255,190,90,.75)';g.shadowBlur=30+12*Math.sin(s*2.2);g.fillStyle=tg;
+ // letters rise in one by one, then hold
+ const cyc=s%8,n=Math.min(txt.length,Math.floor(cyc*4));g.save();
+ const full=g.measureText(txt).width;let x=W/2-full/2;g.textAlign='left';
+ for(let i=0;i<txt.length;i++){const ch=txt[i],cw=g.measureText(ch).width;const on=i<n,a=on?1:0;g.globalAlpha=a;g.fillText(ch,x,H/2-30+(on?0:20));x+=cw+6}
+ g.restore();g.shadowBlur=0;g.globalAlpha=1;
+ g.font='400 30px Jost, Arial, sans-serif';g.textAlign='center';g.fillStyle='rgba(255,255,255,'+(cyc>2?.85:0)+')';g.fillText('W A L L S   ·   P A N E L S   ·   I N T E R I O R S',W/2,H/2+70);
+ // running strip at the bottom
+ g.fillStyle='#ee7a3c';g.fillRect(0,H-58,W,58);g.fillStyle='#1a0d05';g.font='600 26px Jost, Arial, sans-serif';g.textAlign='left';
+ const strip='ZUKHRUF  ✦  Wallpaper  ✦  WPC Fluted Panels  ✦  PVC Marble  ✦  3D Panels  ✦  Free measurement  ✦  ',sw=g.measureText(strip).width,off=-(s*110%sw);
+ for(let k=0;k<3;k++)g.fillText(strip,off+k*sw,H-29)}
+function tvLoop(t){requestAnimationFrame(tvLoop);if(!R||!R.cur||document.hidden||t-R.tvT<66)return;R.tvT=t;
+ if(Math.cos(R.cur.a-Math.PI)<-.15)return; // screen is behind the camera
+ drawTV(t);R.tvTex.needsUpdate=true;if(!raf)R.renderer.render(R.scene,R.camera)}
+function outline(){const sd=R.defs[ROOM.sel],RH=ROOM.RH;if(R.ow){R.group.remove(R.ow);R.ow.geometry.dispose()}
+ const ow=R.ow=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(sd.w-.05,RH-.05)),R.owm||(R.owm=new THREE.LineBasicMaterial({color:'#ee7a3c'})));ow.position.set(...sd.p);ow.rotation.y=sd.r;ow.translateZ(.04);R.group.add(ow)}
+function furnish(G,RW,RD,RH){
+ const fab=MAT({color:'#b9ae9e',roughness:.95,envMapIntensity:.3}),fab2=MAT({color:'#a99e8e',roughness:.95,envMapIntensity:.3}),metal=MAT({color:'#222',roughness:.35,metalness:.8}),
+  wood=MAT({color:'#5a3d29',roughness:.55}),cushA=MAT({color:'#b4693e',roughness:.9}),cushB=MAT({color:'#3d4348',roughness:.9}),marble=MAT({color:'#efeae2',roughness:.15,envMapIntensity:1});
+ // rug
+ const rug=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(10,RW-2),Math.min(7,RD-4)),MAT({map:tex(R.rugC,1,1),roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set(0,.012,Math.min(5.2,RD*.42));rug.receiveShadow=true;G.add(rug);
+ // sofa against back wall
+ if(RW>=9){const S=new THREE.Group();G.add(S);S.scale.setScalar(.8);S.position.set(0,0,1.45);
+  rbox(7.6,1.1,3,.15,fab2,0,.75,0,S);rbox(7.6,1.9,.75,.25,fab,0,1.85,-1.12,S);
+  rbox(.75,2,3.1,.3,fab,-3.75,1.1,0,S);rbox(.75,2,3.1,.3,fab,3.75,1.1,0,S);
+  [-2.25,0,2.25].forEach(x=>{rbox(2.2,.5,2.3,.2,fab,x,1.5,.25,S);rbox(2.2,1.5,.5,.22,fab,x,2.25,-.6,S)});
+  rbox(1.3,1.1,.35,.15,cushA,-2.4,2.2,-.3,S).rotation.set(-.2,.15,.1);rbox(1.3,1.1,.35,.15,cushB,2.4,2.2,-.3,S).rotation.set(-.2,-.15,-.1);
+  [[-3.6,-1.2],[3.6,-1.2],[-3.6,1.2],[3.6,1.2]].forEach(([x,z])=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.06,.04,.25,10),metal);l.position.set(x,.12,z);S.add(l)});
+  // coffee table
+  const T=new THREE.Group();G.add(T);T.position.set(0,0,Math.min(5.4,RD*.45));
+  const top=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,.12,48),marble);top.position.y=1.35;top.castShadow=top.receiveShadow=true;T.add(top);
+  const leg=new THREE.Mesh(new THREE.CylinderGeometry(.5,.7,1.3,32),metal);leg.position.y=.65;leg.castShadow=true;T.add(leg);
+  const vase=new THREE.Mesh(new THREE.SphereGeometry(.28,24,16),MAT({color:'#e9e1d4',roughness:.3}));vase.scale.y=1.3;vase.position.set(.5,1.75,0);vase.castShadow=true;T.add(vase);
+  const book=rbox(.9,.12,.65,.02,MAT({color:'#7a3b2a'}),-.4,1.47,.1,T);book.rotation.y=.3}
+ // arc floor lamp in the left corner
+ const lx=-RW/2+1.4,lz=1.2;const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(lx,0,lz),new THREE.Vector3(lx,4.5,lz),new THREE.Vector3(lx+1.2,6.4,lz+.5),new THREE.Vector3(lx+2.6,6,lz+1)]);
+ const arc=new THREE.Mesh(new THREE.TubeGeometry(curve,40,.05,8),metal);arc.castShadow=true;G.add(arc);
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(.55,.6,.12,32),marble);base.position.set(lx,.06,lz);base.castShadow=true;G.add(base);
+ const shade=new THREE.Mesh(new THREE.SphereGeometry(.6,32,16,0,Math.PI*2,0,Math.PI/2),MAT({color:'#1e1e1e',roughness:.4,metalness:.6,side:THREE.DoubleSide}));shade.position.set(lx+2.6,6,lz+1);G.add(shade);
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.18,16,12),MAT({color:'#fff',emissive:'#ffd79a',emissiveIntensity:3}));bulb.position.set(lx+2.6,5.85,lz+1);G.add(bulb);
+ const lp=new THREE.PointLight('#ffcf8a',.55,14,2);lp.position.set(lx+2.6,5.6,lz+1);G.add(lp);
+ // plant in the right corner
+ const px=RW/2-1.3,pz=1.3;const pot=new THREE.Mesh(new THREE.CylinderGeometry(.75,.55,1.6,32),MAT({color:'#d7cdbf',roughness:.7}));pot.position.set(px,.8,pz);pot.castShadow=true;G.add(pot);
+ const leafS=new THREE.Shape();leafS.moveTo(0,0);leafS.quadraticCurveTo(.45,.9,0,1.9);leafS.quadraticCurveTo(-.45,.9,0,0);const leafG=new THREE.ShapeGeometry(leafS,8);
+ for(let i=0;i<22;i++){const lm=MAT({color:['#2f5d34','#3b7040','#2a4f2e','#467a45'][i%4],roughness:.6,side:THREE.DoubleSide});const l=new THREE.Mesh(leafG,lm);const a=i*2.39,h=1.6+(i%7)*.32;
+  l.position.set(px+Math.cos(a)*.15,h,pz+Math.sin(a)*.15);l.rotation.set(-.2-(i%3)*.25,a,.0);l.rotateX(-.35-(i%4)*.18);l.castShadow=true;G.add(l)}
+ // LED TV on the front wall, facing the sofa
+ {const T=new THREE.Group();G.add(T);T.position.set(0,0,RD);T.rotation.y=Math.PI;
+  const tw=Math.min(5.2,RW-4),th=tw*9/16,ty=Math.max(3.4,Math.min(4.2,RH*.42));
+  rbox(Math.min(7,RW-3),1.4,1.5,.05,wood,0,.85,.8,T);
+  [-1,1].forEach(s=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.1,.15,1.3),metal);l.position.set(s*(Math.min(7,RW-3)/2-.4),.075,.8);T.add(l)});
+  rbox(tw+.12,th+.12,.12,.03,MAT({color:'#0b0b0c',roughness:.3,metalness:.4}),0,ty+th/2,.08,T);
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(tw,th),new THREE.MeshBasicMaterial({map:R.tvTex,toneMapped:false}));scr.position.set(0,ty+th/2,.15);T.add(scr);
+  const glow=new THREE.PointLight('#8fb0ff',.35,10,2);glow.position.set(0,ty+th/2,1.5);T.add(glow);R.tvGlow=glow;
+  const sb=new THREE.Mesh(new THREE.BoxGeometry(tw*.6,.22,.35),MAT({color:'#151515',roughness:.4}));sb.position.set(0,1.66,.6);sb.castShadow=true;T.add(sb)}
+ // console with frame on the right wall, if the room is deep enough
+ if(RD>=10){const C=new THREE.Group();G.add(C);C.position.set(RW/2-.9,0,RD*.55);C.rotation.y=-Math.PI/2;
+  rbox(5,2.4,1.4,.06,wood,0,1.45,0,C);[-2.3,2.3].forEach(x=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.12,.3,.12),metal);l.position.set(x,.15,0);C.add(l)});
+  const v2=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,1.1,24),MAT({color:'#2c2c2c',roughness:.3}));v2.position.set(-1.5,3.2,0);v2.castShadow=true;C.add(v2);
+  const bowl=new THREE.Mesh(new THREE.SphereGeometry(.45,24,12,0,Math.PI*2,Math.PI/2,Math.PI/2),MAT({color:'#c9a36a',metalness:.7,roughness:.3,side:THREE.DoubleSide}));bowl.position.set(1.2,3.1,0);C.add(bowl)}}
+// camera: stand inside the room and face the selected wall
+const WANG={back:0,left:Math.PI/2,front:Math.PI,right:-Math.PI/2};
+const nearA=a=>{if(!R)return a;const c=R.target??0;return a+Math.round((c-a)/(2*Math.PI))*2*Math.PI};
+function snapWall(){const a=R.target,k=Object.keys(WANG).sort((x,y)=>Math.abs(Math.atan2(Math.sin(a-WANG[x]),Math.cos(a-WANG[x])))-Math.abs(Math.atan2(Math.sin(a-WANG[y]),Math.cos(a-WANG[y]))))[0];
+ R.target=a+Math.atan2(Math.sin(WANG[k]-a),Math.cos(WANG[k]-a));R.fast=false;R.pitch=0;if(k!=ROOM.sel){ROOM.sel=k;saveRoom();drawFit()}else anim()}
+// distance from the room centre for a camera that frames a wall: back/front use the room depth, sides the width
+function backOff(side){const {RW,RD,RH}=ROOM,cam=R.camera,vf=cam.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*cam.aspect);
+ const span=side?RD:RW,avail=side?RW:RD;let dist=Math.max((span/2)/Math.tan(hf/2),(RH*.55)/Math.tan(vf/2))*1.02;dist=Math.min(dist,avail-.5);return dist-avail/2}
+let raf=0;
+function anim(){if(!R)return;if(R.target==null)R.target=WANG[ROOM.sel];if(!raf)raf=requestAnimationFrame(step3D)}
+function step3D(){raf=0;const {RD,RH}=ROOM;let c=R.cur;if(!c)c=R.cur={a:R.target,pitch:R.pitch};
+ const k=R.fast?.6:.18;c.a+=(R.target-c.a)*k;c.pitch+=(R.pitch-c.pitch)*k;
+ const a=c.a,dx=-Math.sin(a),dz=-Math.cos(a),w=Math.cos(a)**2;if(!R.bo)R.bo=[backOff(false),backOff(true)];const d=R.bo[0]*w+R.bo[1]*(1-w);
+ const y=Math.min(5.2,RH*.55),cx=-dx*d,cz=RD/2-dz*d,cam=R.camera;cam.position.set(cx,y,cz);
+ cam.lookAt(cx+dx*10,RH*.47+Math.tan(c.pitch)*10,cz+dz*10);R.renderer.render(R.scene,cam);
+ if(Math.abs(R.target-c.a)+Math.abs(R.pitch-c.pitch)>.0008)raf=requestAnimationFrame(step3D);else if(R.lowres){R.lowres=false;R.renderer.setPixelRatio(R.dpr);R.renderer.render(R.scene,cam)}}
+function drawWall(){if(!R){drawWall2D();return}const key=JSON.stringify([ROOM.RW,ROOM.RD,ROOM.RH,ROOM.walls,TEXC_READY()]);if(R.key!==key){R.key=key;build3D()}else{outline();anim()}}
+const TEXC_READY=()=>Object.keys(TEXC).filter(k=>TEXC[k].ready).join();
+// drag and drop: mouse drags the picture or the hanger, touch drags the picture
+let drag=null,noClick=false;
+const inStage=e=>{const r=$(PH.on?'#phStage':'#stage').getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};
+$('#grid').addEventListener('pointerdown',e=>{const h=e.target.closest('[data-fit],[data-open]');if(!h||e.button>0)return;if(e.pointerType=='mouse')e.preventDefault();drag={i:+(h.dataset.fit??h.dataset.open),x:e.clientX,y:e.clientY,moved:false}});
+document.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.moved=true;drag.el=document.createElement('div');drag.el.className='dragimg';drag.el.innerHTML=board(ITEMS[drag.i],90,110);document.body.append(drag.el);document.body.classList.add('dragging')}
+ drag.el.style.left=e.clientX+'px';drag.el.style.top=e.clientY+'px';const over=inStage(e);if(PH.on){$('#phStage').classList.toggle('over',over);$('#phDrop').textContent=over?(PH.img?'Drop on a wall':'Upload a photo first'):'';return}$('#stage').classList.toggle('over',over);const k=over&&wallAt(e);$('#dropto').textContent=k?'Drop on the '+k+' wall':over?'Drop on the '+ROOM.sel+' wall':''});
+const endDrag=(e,drop)=>{if(!drag)return;const d=drag;drag=null;if(!d.moved)return;d.el.remove();document.body.classList.remove('dragging');$('#stage').classList.remove('over');$('#phStage').classList.remove('over');$('#dropto').textContent='';$('#phDrop').textContent='';noClick=true;setTimeout(()=>noClick=false,50);if(drop&&inStage(e)&&PH.on){PH.drop(d.i,e);return}if(drop&&inStage(e))setFit(d.i,wallAt(e)||ROOM.sel)};
+document.addEventListener('pointerup',e=>endDrag(e,true));document.addEventListener('pointercancel',e=>endDrag(e,false));
+$('#grid').addEventListener('contextmenu',e=>{if(e.target.closest('.img'))e.preventDefault()});
+
+// ---------- your own wall photo ----------
+var PH={on:false,img:false};
+{
+const cv=$('#phCv'),ctx=cv.getContext('2d',{willReadFrequently:true}),stg=$('#phStage');
+let W=0,H=0,src=null,lum=null,lab=null,regs=[],act=-1,tool='wall',cur=ITEMS[fitI]?fitI:0,hist=[],showOrig=false,paint=null,queued=false;
+const N=()=>regs.length;
+function setMode(m){PH.on=m=='photo';document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m==m));
+ $('#photo').hidden=!PH.on;$('#room3d').hidden=PH.on;$('.sizebar').hidden=PH.on;document.body.classList.toggle('phmode',PH.on);
+ if(PH.on&&!PH.img)toast('Upload a photo of your room')}
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m)});
+
+function loadFile(f){if(!f)return;if(f.type&&!f.type.startsWith('image/')){toast('Please choose a photo');return}
+ const url=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight));W=cv.width=Math.max(1,Math.round(im.naturalWidth*k));H=cv.height=Math.max(1,Math.round(im.naturalHeight*k));
+  ctx.drawImage(im,0,0,W,H);src=ctx.getImageData(0,0,W,H);URL.revokeObjectURL(url);
+  const d=src.data;lum=new Float32Array(W*H);for(let p=0,i=0;p<W*H;p++,i+=4)lum[p]=.299*d[i]+.587*d[i+1]+.114*d[i+2];
+  lab=new Int16Array(W*H).fill(-1);regs=[];act=-1;hist=[];PH.img=true;cv.hidden=false;$('#phEmpty').hidden=true;$('#phBar').hidden=false;ui();render();toast('Now tap on a wall in your photo')};
+ im.onerror=()=>{URL.revokeObjectURL(url);toast('This photo could not be opened. Try a JPG or PNG.')};im.src=url}
+$('#phFile').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
+$('#phNew').addEventListener('click',()=>$('#phFile').click());
+$('#phCam').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
+$('#phNewCam').addEventListener('click',()=>$('#phCam').click());
+$('#phMore').addEventListener('click',e=>{const on=$('#phBar').classList.toggle('more');e.currentTarget.textContent=on?'Less':'More'});
+stg.addEventListener('dragover',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();stg.classList.add('over')}});
+stg.addEventListener('dragleave',()=>stg.classList.remove('over'));
+stg.addEventListener('drop',e=>{if(!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();stg.classList.remove('over');loadFile(e.dataTransfer.files[0])});
+
+const snap=()=>{hist.push({lab:lab.slice(),regs:regs.map(r=>({...r,cache:null})),act});if(hist.length>12)hist.shift()};
+$('#phUndo').addEventListener('click',()=>{const s=hist.pop();if(!s){toast('Nothing to undo');return}lab=s.lab;regs=s.regs;act=s.act;ui();render()});
+
+// find the wall around the tapped point: similar colour (lighting ignored), stopping at strong edges
+function fill(x,y,ri){const d=src.data,T=+$('#phTol').value;let sr=0,sg=0,sb=0,n=0;
+ for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const xx=x+i,yy=y+j;if(xx<0||yy<0||xx>=W||yy>=H)continue;const q=(yy*W+xx)*4;sr+=d[q];sg+=d[q+1];sb+=d[q+2];n++}
+ sr/=n;sg/=n;sb/=n;const sl=Math.max(1,.299*sr+.587*sg+.114*sb);
+ const ok=p=>{const q=p*4,l=lum[p],k=Math.min(2.6,Math.max(.4,sl/Math.max(1,l)));const dr=d[q]*k-sr,dg=d[q+1]*k-sg,db=d[q+2]*k-sb;
+  return Math.sqrt(dr*dr+dg*dg+db*db)<T*1.25&&Math.abs(l-sl)<T*3.4};
+ const M=new Uint8Array(W*H),st=new Int32Array(W*H);let sp=0,cnt=0;const s0=y*W+x;M[s0]=1;st[sp++]=s0;const E=T*.75;
+ while(sp){const p=st[--sp];if(lab[p]>=0&&lab[p]!=ri)continue;cnt++;const px=p%W,l=lum[p];
+  const go=q=>{if(!M[q]&&Math.abs(lum[q]-l)<E&&ok(q)){M[q]=1;st[sp++]=q}};
+  if(px>0)go(p-1);if(px<W-1)go(p+1);if(p>=W)go(p-W);if(p<W*H-W)go(p+W)}
+ // close small holes (switches, texture spots) without crossing into furniture much
+ close(M,3);
+ let c=0;for(let p=0;p<W*H;p++)if(M[p]&&lab[p]<0){lab[p]=ri;c++}return c}
+function close(M,r){const A=new Uint8Array(W*H);
+ const pass=(I,O,dil,hor)=>{const L=hor?W:H,S=hor?H:W;for(let s=0;s<S;s++){let run=0;
+  // sliding window count
+  const at=i=>hor?s*W+i:i*W+s;let sum=0;for(let i=-r;i<=r;i++)if(i>=0&&i<L)sum+=I[at(i)];
+  for(let i=0;i<L;i++){O[at(i)]=dil?(sum>0?1:0):(sum==Math.min(L-1,i+r)-Math.max(0,i-r)+1?1:0);const a=i-r,b=i+r+1;if(a>=0)sum-=I[at(a)];if(b<L)sum+=I[at(b)]}}};
+ pass(M,A,1,1);pass(A,M,1,0);pass(M,A,0,1);pass(A,M,0,0)}
+
+function xy(e){const r=cv.getBoundingClientRect();return[Math.max(0,Math.min(W-1,Math.floor((e.clientX-r.left)*W/r.width))),Math.max(0,Math.min(H-1,Math.floor((e.clientY-r.top)*H/r.height)))]}
+function tapWall(x,y,i){const hit=lab[y*W+x];if(hit>=0){act=hit;if(i!=null)regs[hit].d=i;ui();render();return}
+ snap();const ri=N();regs.push({d:i??cur,seed:[x,y]});const c=fill(x,y,ri);
+ if(c<W*H*.004){for(let p=0;p<W*H;p++)if(lab[p]==ri)lab[p]=-1;regs.pop();hist.pop();toast('That spot is too small or busy. Tap a plain part of the wall, or raise Wall detect.');return}
+ act=ri;ui();render();toast('Wall '+(ri+1)+' selected. Pick any design on the right.')}
+function brush(x,y){const R0=Math.round(+$('#phBrush').value*Math.max(W,H)/1000),r2=R0*R0,v=tool=='add'?act:-1;if(tool=='add'&&act<0)return;
+ for(let j=-R0;j<=R0;j++){const yy=y+j;if(yy<0||yy>=H)continue;for(let i=-R0;i<=R0;i++){const xx=x+i;if(xx<0||xx>=W||i*i+j*j>r2)continue;const p=yy*W+xx;if(v<0||lab[p]<0||lab[p]==act)lab[p]=v}}}
+cv.addEventListener('pointerdown',e=>{if(!src||e.button>0)return;const[x,y]=xy(e);
+ if(tool=='wall'){tapWall(x,y);return}
+ if(tool=='add'&&act<0){toast('First tap a wall with Tap wall');return}
+ snap();paint={id:e.pointerId,last:[x,y]};cv.setPointerCapture(e.pointerId);brush(x,y);later()});
+cv.addEventListener('pointermove',e=>{if(!paint||e.pointerId!=paint.id)return;const[x,y]=xy(e),[lx,ly]=paint.last,st=Math.max(1,Math.ceil(Math.hypot(x-lx,y-ly)/4));
+ for(let s=1;s<=st;s++)brush(Math.round(lx+(x-lx)*s/st),Math.round(ly+(y-ly)*s/st));paint.last=[x,y];later()});
+const endPaint=()=>{if(paint){paint=null;regs.forEach(r=>r.mean=null);later()}};
+cv.addEventListener('pointerup',endPaint);cv.addEventListener('pointercancel',endPaint);
+document.querySelector('.phtools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;tool=b.dataset.tool;
+ document.querySelectorAll('.phtools [data-tool]').forEach(x=>x.classList.toggle('on',x==b));stg.classList.toggle('brush',tool!='wall');
+ if(tool!='wall'&&act<0&&N())act=0,ui();if(tool=='erase')toast('Rub over furniture to bring it back');if(tool=='add')toast('Paint over the parts of wall that were missed')});
+$('#phTol').addEventListener('change',()=>{if(act<0||!regs[act].seed)return;snap();for(let p=0;p<W*H;p++)if(lab[p]==act)lab[p]=-1;const[x,y]=regs[act].seed;fill(x,y,act);regs[act].mean=null;render()});
+$('#phScale').addEventListener('input',()=>{regs.forEach(r=>r.cache=null);later()});
+const bf=$('#phBefore'),on=v=>e=>{if(e)e.preventDefault();showOrig=v;render()};
+bf.addEventListener('pointerdown',on(true));['pointerup','pointerleave','pointercancel'].forEach(t=>bf.addEventListener(t,on(false)));bf.addEventListener('contextmenu',e=>e.preventDefault());
+$('#phSave').addEventListener('click',async()=>{if(!src)return;showOrig=false;render();const url=cv.toDataURL('image/jpeg',.92);
+ try{const dl=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),1500))]):null;
+  if(dl){const b=await (await fetch(url)).blob();await dl.save({filename:'zukhruf-my-wall.jpg',data:b});return}}catch(e){}
+ const o=document.createElement('div');o.className='phview';o.innerHTML='<div><img alt="Your wall with the new design"><p>Press and hold the picture (or right-click it) to save it.</p><button class="pill">Close</button></div>';o.querySelector('img').src=url;o.addEventListener('click',e=>{if(e.target==o||e.target.closest('button'))o.remove()});document.body.append(o)});
+
+$('#phWalls').addEventListener('click',e=>{const x=e.target.closest('[data-del]');if(x){snap();const k=+x.dataset.del;for(let p=0;p<W*H;p++){if(lab[p]==k)lab[p]=-1;else if(lab[p]>k)lab[p]--}regs.splice(k,1);act=Math.min(act,N()-1);if(act==k)act=-1;ui();render();return}
+ const b=e.target.closest('[data-w]');if(b){act=+b.dataset.w;ui()}});
+function ui(){$('#phWalls').innerHTML=regs.map((r,k)=>`<button class="phw ${k==act?'on':''}" data-w="${k}"><span class="wsw">${board(ITEMS[r.d],22,22)}</span>Wall ${k+1}<i data-del="${k}" aria-label="Remove wall ${k+1}">✕</i></button>`).join('')}
+
+function tex(r,x){const tc=texCanvas(x);if(!tc)return null;const key=r.d+'|'+$('#phScale').value+'|'+W;if(r.cache&&r.cache.key==key)return r.cache.d;
+ const t=document.createElement('canvas');t.width=W;t.height=H;const g=t.getContext('2d'),k=Math.max(W,H)*.3/tc.c.width*(+$('#phScale').value/100);
+ g.setTransform(k,0,0,k,0,0);g.fillStyle=g.createPattern(tc.c,'repeat');g.fillRect(0,0,W/k+2,H/k+2);r.cache={key,d:g.getImageData(0,0,W,H).data};return r.cache.d}
+function later(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;render()})}
+function render(){if(!src)return;if(showOrig||!N()){ctx.putImageData(src,0,0);return}
+ const out=new ImageData(new Uint8ClampedArray(src.data),W,H),o=out.data,T=[],means=[];let wait=false;
+ regs.forEach((r,k)=>{T[k]=tex(r,ITEMS[r.d]);if(!T[k])wait=true;
+  if(r.mean==null){let s=0,n=0;for(let p=0;p<W*H;p+=3)if(lab[p]==k){s+=lum[p];n++}r.mean=n?s/n:128}means[k]=r.mean});
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x,k=lab[p];if(k<0||!T[k])continue;
+  // soft edge: share of neighbours on the same wall
+  let a=1;if(x>0&&x<W-1&&y>0&&y<H-1){const c=(lab[p-1]==k)+(lab[p+1]==k)+(lab[p-W]==k)+(lab[p+W]==k)+(lab[p-W-1]==k)+(lab[p-W+1]==k)+(lab[p+W-1]==k)+(lab[p+W+1]==k);a=(c+1)/9}
+  const sh=Math.min(1.35,Math.max(.3,lum[p]/means[k])),t=T[k],q=p*4;
+  for(let c=0;c<3;c++)o[q+c]=o[q+c]*(1-a)+Math.min(255,t[q+c]*sh)*a}
+ ctx.putImageData(out,0,0);if(wait)setTimeout(render,150)}
+
+PH.apply=i=>{cur=i;if(!src){toast('Upload a photo of your room first');return}if(act<0){toast('Now tap a wall in your photo');return}regs[act].d=i;ui();render();toast(ITEMS[i].n+' on wall '+(act+1))};
+PH.drop=(i,e)=>{cur=i;if(!src){toast('Upload a photo of your room first');return}const[x,y]=xy(e);tapWall(x,y,i)};
+}
+
+// ---------- product sheet ----------
+let qty=1,openI=0;
+function openItem(i){openI=i;qty=1;const x=ITEMS[i];
+ $('#sheet').innerHTML=`<button class="x" id="mx" aria-label="Close">✕</button><div class="pic">${room(x,x.rooms[0])}</div><div class="info"><small style="color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-size:12px">${x.c} · ★ ${x.r.toFixed(1)}</small><h2>${x.n}</h2><span class="pr" style="font-size:22px">${rs(x.p)}${x.o?`<s>${rs(x.o)}</s>`:''} <em>/ ${x.u}</em></span>
+ <ul><li>Covers about ${x.cov} sq ft per ${x.u}</li><li>Best for: ${x.rooms.join(', ').toLowerCase()} walls</li><li>${x.c=='Wallpaper'?'Washable, peel-resistant print':x.c=='Moulding'?'Paintable, fixes with adhesive':'Waterproof and termite-proof'}</li><li>Free measurement and fitting in the city</li></ul>
+ <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="qty"><button id="qm" aria-label="Less">−</button><span id="qv">1</span><button id="qp" aria-label="More">+</button></div><button class="pill" id="mAdd">Add to cart</button><button class="pill ghost" id="mFit">Try on wall</button></div></div>`;
+ $('#modal').classList.add('open');$('#mx').focus()}
+$('#modal').addEventListener('click',e=>{if(e.target.id=='modal'||e.target.closest('#mx'))$('#modal').classList.remove('open');
+ if(e.target.closest('#qm')){qty=Math.max(1,qty-1);$('#qv').textContent=qty}if(e.target.closest('#qp')){qty=Math.min(99,qty+1);$('#qv').textContent=qty}
+ if(e.target.closest('#mAdd')){addCart(openI,qty);$('#modal').classList.remove('open')}
+ if(e.target.closest('#mFit')){$('#modal').classList.remove('open');setFit(openI)}});
+
+// ---------- cart & saved ----------
+let dmode='cart';
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1800)}
+function addCart(i,q){const c=cart.find(c=>c.i==i);if(c)c.q+=q;else cart.push({i,q});store('dw-cart',cart);drawCounts();if($('#drawer').classList.contains('open'))drawDrawer();toast(`${q} × ${ITEMS[i].n} added`)}
+function toggleFav(i){fav=fav.includes(i)?fav.filter(f=>f!=i):[...fav,i];store('dw-fav',fav);drawCounts();document.querySelectorAll(`[data-fav="${i}"]`).forEach(b=>b.classList.toggle('on',fav.includes(i)));if($('#drawer').classList.contains('open'))drawDrawer()}
+function drawCounts(){cart=cart.filter(c=>ITEMS[c.i]);fav=fav.filter(f=>ITEMS[f]);$('#bagN').textContent=cart.reduce((s,c)=>s+c.q,0);$('#favN').textContent=fav.length}
+function drawDrawer(){const isCart=dmode=='cart';$('#dTitle').textContent=isCart?'Your cart':'Saved items';
+ const rows=isCart?cart:fav.map(i=>({i,q:1}));
+ $('#items').innerHTML=rows.length?rows.map(({i,q})=>{const x=ITEMS[i];return `<div class="it"><span class="sw">${board(x,48,56)}</span><div><b>${x.n}</b><small>${isCart?`${q} × ${rs(x.p)} / ${x.u}`:x.c}</small><span class="pr">${rs(x.p*q)}</span></div>${isCart?`<button class="rm" data-dec="${i}" aria-label="One less">−</button>`:`<button class="rm" data-move="${i}" aria-label="Add to cart" style="color:var(--acc)">+</button>`}<button class="rm" data-del="${i}" aria-label="Remove">✕</button></div>`}).join(''):`<p class="note" style="padding:40px 0;text-align:center">${isCart?'Your cart is empty.':'No saved items yet. Tap a heart to save one.'}</p>`;
+ $('#dFoot').innerHTML=isCart?`<div style="display:flex;justify-content:space-between"><span>Total</span><b class="pr">${rs(cart.reduce((s,c)=>s+ITEMS[c.i].p*c.q,0))}</b></div><button class="pill" id="co" style="justify-content:center">Checkout</button><p class="note" id="coMsg"></p>`:''}
+$('#items').addEventListener('click',e=>{let b;
+ if(b=e.target.closest('[data-del]')){const i=+b.dataset.del;if(dmode=='cart')cart=cart.filter(c=>c.i!=i);else fav=fav.filter(f=>f!=i);store('dw-cart',cart);store('dw-fav',fav);drawCounts();drawDrawer();drawGrid()}
+ if(b=e.target.closest('[data-dec]')){const c=cart.find(c=>c.i==+b.dataset.dec);c.q--;cart=cart.filter(c=>c.q>0);store('dw-cart',cart);drawCounts();drawDrawer()}
+ if(b=e.target.closest('[data-move]'))addCart(+b.dataset.move,1)});
+$('#dFoot').addEventListener('click',e=>{if(e.target.closest('#co'))$('#coMsg').textContent=cart.length?'This is a sample store, so checkout is not connected yet. Add a payment provider or a WhatsApp order button to take real orders.':'Add a product first.'});
+const openD=m=>{dmode=m;drawDrawer();$('#drawer').classList.add('open')};
+$('#bagBtn').onclick=()=>openD('cart');$('#favBtn').onclick=()=>openD('fav');$('#dClose').onclick=()=>$('#drawer').classList.remove('open');
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){$('#modal').classList.remove('open');$('#drawer').classList.remove('open')}});
+
+// ---------- light / dark ----------
+let mode=load('dw-mode','');const applyMode=()=>{if(mode)document.documentElement.dataset.mode=mode;else delete document.documentElement.dataset.mode};
+$('#modeBtn').onclick=()=>{const light=getComputedStyle(document.documentElement).colorScheme.includes('light');mode=light?'dark':'light';store('dw-mode',mode);applyMode()};
+applyMode();
+
+init3D();drawFilters();drawCounts();drawGrid();drawFit();
+}
+</script>
+</body>
+</html>
