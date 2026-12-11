@@ -198,7 +198,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-
 <header><div class="bar">
   <div style="display:flex;align-items:center;gap:6px"><button class="ib menu" id="menuBtn" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
   <nav class="nav" id="nav"><button data-v="home">Home</button><button data-v="shop">Shop</button><button data-v="new" class="on">New Arrivals</button><button data-v="sale">Sale</button></nav></div>
-  <a class="logo" href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false" style="color:inherit;text-decoration:none">ZUKHRUF</a>
+  <a class="logo" href="#" onclick="document.querySelector('#nav [data-v=home]').click();document.querySelector('#reset').click();scrollTo({top:0,behavior:'smooth'});return false" style="color:inherit;text-decoration:none">ZUKHRUF</a>
   <div class="tools">
     <select class="lang" aria-label="Language"><option>🇵🇰 EN</option><option>🇵🇰 UR</option></select>
     <button class="ib" id="modeBtn" aria-label="Light or dark"><svg><use href="#i-sun"/></svg></button>
