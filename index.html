@@ -204,7 +204,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-
 
 .rate{display:none!important}
 .ld{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:#ddd;font-size:14px;z-index:1;pointer-events:none}.ld i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#ee7a3c;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.info{max-width:1400px;margin:30px auto 0;padding:24px max(3vw,14px);border-top:1px solid var(--line)}.info h2{margin:0 0 10px;font-size:22px;font-weight:600}.info ol{margin:0 0 8px;padding-inline-start:20px;display:grid;gap:6px;color:var(--ink)}.info .note{color:var(--mute);margin:0 0 14px}.ibtns{display:flex;gap:10px;flex-wrap:wrap}.ibtns a{text-decoration:none}
+.info{max-width:1400px;margin:30px auto 0;padding:24px max(3vw,14px);border-top:1px solid var(--line)}.info h2{margin:0 0 10px;font-size:22px;font-weight:600}.info ol{margin:0 0 8px;padding-inline-start:20px;display:grid;gap:6px;color:var(--ink)}.info.faq h3{margin:14px 0 4px;font-size:17px;font-weight:600}.info .note{color:var(--mute);margin:0 0 14px}.ibtns{display:flex;gap:10px;flex-wrap:wrap}.ibtns a{text-decoration:none}
 .lgate{position:fixed;inset:0;z-index:3000;background:rgba(10,10,12,.96);display:grid;place-items:center;text-align:center;padding:20px}.lgate p{color:var(--mute);font-size:17px;line-height:1.8;margin:10px 0 22px}.lgb{display:flex;gap:12px;justify-content:center}.lgb .pill{min-width:130px;justify-content:center;font-size:18px;min-height:52px}
 html[lang=ur] body{font-family:"Noto Naskh Arabic",Jost,system-ui,sans-serif}html[lang=ur] .logo{font-family:Jost,system-ui,sans-serif}html[lang=ur] .nav button{letter-spacing:0;text-transform:none;font-size:15px}
 html[dir=rtl] .dimtag,html[dir=rtl] .step input,html[dir=rtl] .pr,html[dir=rtl] .logo{direction:ltr;unicode-bidi:isolate}
@@ -222,8 +222,11 @@ html[dir=rtl] .dimtag,html[dir=rtl] .step input,html[dir=rtl] .pr,html[dir=rtl] 
   "image": "https://zukhrufinteriors.com/og.png",
   "telephone": "+923295537376",
   "description": "Wallpaper, WPC fluted panels, PVC marble sheets, 3D wall panels and mouldings with fitting in Pakistan.",
-  "address": {"@type": "PostalAddress", "streetAddress": "518 College Road, Township", "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK"},
-  "areaServed": "Pakistan",
+  "address": {"@type": "PostalAddress", "streetAddress": "518 College Road, Township", "addressLocality": "Lahore", "addressRegion": "Punjab", "postalCode": "54770", "addressCountry": "PK"},
+  "areaServed": [{"@type": "City", "name": "Lahore"}, {"@type": "Country", "name": "Pakistan"}],
+  "contactPoint": {"@type": "ContactPoint", "telephone": "+923295537376", "contactType": "sales", "availableLanguage": ["English", "Urdu"]},
+  "knowsAbout": ["Wallpaper", "WPC fluted panels", "PVC marble sheets", "3D wall panels", "Mouldings", "Wall panel fitting"],
+  "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Wallpaper"}}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "WPC fluted panels"}}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "PVC marble sheets"}}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "3D wall panels"}}, {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Mouldings"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Measurement visit and wall panel fitting"}}],
   "sameAs": ["https://www.instagram.com/zukhrufinteriors/", "https://www.facebook.com/share/1DnTiRkPAc/", "https://www.youtube.com/@zukhrufinteriors"]
 }
 </script>
@@ -234,6 +237,70 @@ html[dir=rtl] .dimtag,html[dir=rtl] .step input,html[dir=rtl] .pr,html[dir=rtl] 
   "name": "ZUKHRUF Interiors",
   "alternateName": ["Zukhruf", "Zakhraf", "Zukhraf", "زخرف"],
   "url": "https://zukhrufinteriors.com/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does ZUKHRUF Interiors sell?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ZUKHRUF Interiors sells and fits wallpaper, WPC fluted panels, PVC marble sheets, 3D wall panels and mouldings for homes, offices and shops."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is the ZUKHRUF Interiors showroom?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The showroom is at 518 College Road, Township, Lahore, Pakistan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you deliver and fit outside Lahore?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We serve customers across Pakistan. Our team confirms the final price for your city, including fitting and delivery, before you pay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the prices on the website final?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Prices shown on the website are for the material only. Fitting and delivery are added for your city, and we confirm the final price before you pay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I order?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Try designs on the 3D room or on a photo of your own wall, add the walls you like to the cart, and send the order on WhatsApp to +92 329 5537376."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see a design on my own wall before buying?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Upload a photo of your wall or use the 3D room on the website to see how a wallpaper, fluted panel or marble sheet will look before you order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer measurement visits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call or WhatsApp +92 329 5537376 to book a measurement visit and professional fitting."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -322,6 +389,23 @@ html[dir=rtl] .dimtag,html[dir=rtl] .step input,html[dir=rtl] .pr,html[dir=rtl] 
  <h2>About ZUKHRUF</h2>
  <p class="note">ZUKHRUF (زخرف) is an Arabic and Urdu word for decoration and ornament, and that is what we do: we decorate walls. ZUKHRUF Interiors is a wall decor and interior finishes business in Township, Lahore, selling and fitting wallpaper, WPC fluted panels, PVC marble sheets, 3D wall panels and mouldings across Pakistan.</p>
  <p class="note">Looking for Zukhruf, Zakhraf or Zukhraf Interiors? You are in the right place. Find ZUKHRUF on <a href="https://www.instagram.com/zukhrufinteriors/" target="_blank" rel="noopener" style="color:inherit">Instagram</a>, <a href="https://www.facebook.com/share/1DnTiRkPAc/" target="_blank" rel="noopener" style="color:inherit">Facebook</a> and <a href="https://www.youtube.com/@zukhrufinteriors" target="_blank" rel="noopener" style="color:inherit">YouTube</a>, or <a href="https://wa.me/923295537376" target="_blank" rel="noopener" style="color:inherit">WhatsApp ZUKHRUF</a>.</p>
+</section>
+<section class="info faq" id="faq" aria-label="Frequently asked questions">
+ <h2>Frequently asked questions</h2>
+  <h3>What does ZUKHRUF Interiors sell?</h3>
+  <p class="note">ZUKHRUF Interiors sells and fits wallpaper, WPC fluted panels, PVC marble sheets, 3D wall panels and mouldings for homes, offices and shops.</p>
+  <h3>Where is the ZUKHRUF Interiors showroom?</h3>
+  <p class="note">The showroom is at 518 College Road, Township, Lahore, Pakistan.</p>
+  <h3>Do you deliver and fit outside Lahore?</h3>
+  <p class="note">Yes. We serve customers across Pakistan. Our team confirms the final price for your city, including fitting and delivery, before you pay.</p>
+  <h3>Are the prices on the website final?</h3>
+  <p class="note">No. Prices shown on the website are for the material only. Fitting and delivery are added for your city, and we confirm the final price before you pay.</p>
+  <h3>How do I order?</h3>
+  <p class="note">Try designs on the 3D room or on a photo of your own wall, add the walls you like to the cart, and send the order on WhatsApp to +92 329 5537376.</p>
+  <h3>Can I see a design on my own wall before buying?</h3>
+  <p class="note">Yes. Upload a photo of your wall or use the 3D room on the website to see how a wallpaper, fluted panel or marble sheet will look before you order.</p>
+  <h3>Do you offer measurement visits?</h3>
+  <p class="note">Yes. Call or WhatsApp +92 329 5537376 to book a measurement visit and professional fitting.</p>
 </section>
 <div class="lgate" id="lgate" hidden><div><div class="logo" style="margin:0 0 6px">ZUKHRUF</div><p>Choose your language<br>اپنی زبان منتخب کریں</p><div class="lgb"><button class="pill" data-lang="en">English</button><button class="pill" data-lang="ur">اردو</button></div></div></div>
 <footer>Zukhruf · wallpaper, wall panels and interior finishes · 518 College Road, Township, Lahore · <a href="https://www.instagram.com/zukhrufinteriors/" target="_blank" rel="noopener" style="color:inherit">Instagram</a> · <a href="https://www.facebook.com/share/1DnTiRkPAc/" target="_blank" rel="noopener" style="color:inherit">Facebook</a> · <a href="https://www.youtube.com/@zukhrufinteriors" target="_blank" rel="noopener" style="color:inherit">YouTube</a></footer>
